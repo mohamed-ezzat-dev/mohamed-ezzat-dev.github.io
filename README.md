@@ -35,8 +35,6 @@ Every image in `assets/img/work/` is a real screenshot of the live store, captur
 | `<name>-mobile.webp` | 420 px wide | Phone previews |
 | `<name>-long.webp` | 720 px wide, tall | Full-page image that scrolls inside the frame on hover |
 
-**For Her** has no screenshot yet: its Vondera storefront blocks automated browsers, so its card shows a placeholder panel. To add one, save `forher-desktop.webp` (1280×800) in `assets/img/work/` and replace the `screen-empty` div in its card with the `<div class="screen">…</div>` markup of another card.
-
 ## Updating projects
 
 Every project is an `<article class="project …" data-platform="…">` block inside `<div class="projects">` in `index.html`.
@@ -55,7 +53,7 @@ Every project is an `<article class="project …" data-platform="…">` block in
 
 ## Portrait
 
-The header mark shows "ME" until a portrait is added. Save it as `assets/img/portrait.webp` (square, about 160×160), then uncomment the `<img>` inside `.wordmark-mark` in `index.html` (search for `PORTRAIT`).
+The header mark shows the portrait from `assets/img/portrait.webp` (160×160 WebP). To change it, replace that file. If the file is missing, the mark falls back to the letters "ME".
 
 ## Contact details
 
