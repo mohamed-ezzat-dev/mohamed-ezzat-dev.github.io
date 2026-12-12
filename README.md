@@ -21,6 +21,7 @@ assets/
   img/og.jpg            Social sharing image (1200×630)
   img/favicon-32.png, img/apple-touch-icon.png
   img/work/             Project screenshots (WebP)
+  img/logos/            Platform logos (SVG)
 ```
 
 ## Project screenshots
@@ -34,28 +35,31 @@ Every image in `assets/img/work/` is a real screenshot of the live store, captur
 | `<name>-mobile.webp` | 420 px wide | Phone previews |
 | `<name>-long.webp` | 720 px wide, tall | Full-page image that scrolls inside the frame on hover |
 
-**Roqico, Beitique and For Her** have no screenshots. Their Vondera storefronts block automated browsers, so they appear as a text index with links to the live stores. To add screenshots, save desktop (1280×800) and mobile (420 px wide) WebP files using the naming above. Then turn their rows into full project cards by copying the markup of an existing card.
+**For Her** has no screenshot yet: its Vondera storefront blocks automated browsers, so its card shows a placeholder panel. To add one, save `forher-desktop.webp` (1280×800) in `assets/img/work/` and replace the `screen-empty` div in its card with the `<div class="screen">…</div>` markup of another card.
 
 ## Updating projects
 
 Every project is an `<article class="project …" data-platform="…">` block inside `<div class="projects">` in `index.html`.
 
 1. **Add a project:** copy an existing `<article>` block and change the name, meta line, description, links, image paths and `alt` text.
-2. **Platform filter:** set `data-platform` to `shopify`, `vondera` or `easyorders`. For a new platform (for example `salla`), add a matching button to `.filters`: `<button type="button" class="chip" data-filter="salla" aria-pressed="false">Salla <sup>1</sup></button>`.
-3. **Counts:** update the numbers in the filter buttons (`<sup>4</sup>`), the platform table ("4 stores →") and the section title.
+2. **Platform filter:** set `data-platform` to `shopify`, `vondera`, `easyorders` or `wordpress`. For a new platform (for example `salla`), add a matching button to `.filters`: `<button type="button" class="chip" data-filter="salla" aria-pressed="false"><img class="pf-logo" src="assets/img/logos/salla.svg" width="18" height="18" alt="" aria-hidden="true">Salla</button>`.
+3. **Counts:** update the platform table ("4 stores →") and the section title. The filter buttons show no numbers.
 4. **Layout:** the class sets the card's size on the 12-column grid.
    - `p-feature`: full width, with a phone overlay. Add `p-reverse` to mirror it.
    - `p-wide`: 8 columns.
    - `p-narrow`: 4 columns.
    - `p-half`: 6 columns.
-   - `p-phone`: 4 columns, phone-only screenshot.
 
    Each row should add up to 12 columns.
 5. **Images:** keep them in WebP and include `width`/`height` and `loading="lazy"`.
 
+## Portrait
+
+The header mark shows "ME" until a portrait is added. Save it as `assets/img/portrait.webp` (square, about 160×160), then uncomment the `<img>` inside `.wordmark-mark` in `index.html` (search for `PORTRAIT`).
+
 ## Contact details
 
-WhatsApp, LinkedIn and Instagram are live. **No email address is published yet.** An email row is ready but commented out in the contact section of `index.html`; search for `EMAIL PLACEHOLDER`. Uncomment it and replace `YOUR-EMAIL@example.com` once a business email is confirmed.
+WhatsApp, phone, Calendly booking (https://calendly.com/mohamedezz1/30min), LinkedIn and Instagram are live. **No email address is published yet.** An email row is ready but commented out in the contact section of `index.html`; search for `EMAIL PLACEHOLDER`. Uncomment it and replace `YOUR-EMAIL@example.com` once a business email is confirmed.
 
 ## Local preview
 
