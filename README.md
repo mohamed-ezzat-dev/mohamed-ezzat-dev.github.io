@@ -2,7 +2,7 @@
 
 Personal portfolio for Mohamed Ezzat, independent e-commerce developer and web designer based in Cairo.
 
-**Live site:** https://melbaba75-design.github.io/mohamed-ezzat-portfolio/
+**Live site:** https://mohamed-ezzat-dev.github.io/mohamed-ezzat-portfolio/
 
 A static site in plain HTML, CSS and JavaScript. It has no build step and no dependencies, and runs as-is on GitHub Pages.
 
@@ -17,7 +17,7 @@ robots.txt, sitemap.xml Search engine files
 assets/
   css/style.css         All styles (design tokens at the top under :root)
   js/main.js            Menu, project filters, Cairo clock, scroll reveals
-  fonts/                Self-hosted fonts (Bricolage Grotesque, Geist, Geist Mono, IBM Plex Sans Arabic)
+  fonts/                Self-hosted fonts (Bricolage Grotesque, Geist, Geist Mono)
   img/og.jpg            Social sharing image (1200×630)
   img/favicon-32.png, img/apple-touch-icon.png
   img/work/             Project screenshots (WebP)
@@ -40,8 +40,8 @@ Every image in `assets/img/work/` is a real screenshot of the live store, captur
 Every project is an `<article class="project …" data-platform="…">` block inside `<div class="projects">` in `index.html`.
 
 1. **Add a project:** copy an existing `<article>` block and change the name, meta line, description, links, image paths and `alt` text.
-2. **Platform filter:** set `data-platform` to `shopify`, `vondera`, `easyorders` or `wordpress`. For a new platform (for example `salla`), add a matching button to `.filters`: `<button type="button" class="chip" data-filter="salla" aria-pressed="false"><img class="pf-logo" src="assets/img/logos/salla.svg" width="18" height="18" alt="" aria-hidden="true">Salla</button>`.
-3. **Counts:** update the platform table ("4 stores →") and the section title. The filter buttons show no numbers.
+2. **Platform filter:** clicking a filter chip shows only that platform and scrolls to its first project. Set `data-platform` to `shopify`, `vondera`, `easyorders` or `wordpress`. For a new platform (for example `salla`), add a matching button to `.filters`: `<button type="button" class="chip" data-filter="salla" aria-pressed="false"><img class="pf-logo" src="assets/img/logos/salla.svg" width="18" height="18" alt="" aria-hidden="true">Salla</button>`.
+3. **Counts:** update the section title ("Seventeen live projects…"). The filter chips and platform table show no numbers.
 4. **Layout:** the class sets the card's size on the 12-column grid.
    - `p-feature`: full width, with a phone overlay. Add `p-reverse` to mirror it.
    - `p-wide`: 8 columns.

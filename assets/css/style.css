@@ -1,14 +1,12 @@
 /* ==========================================================================
    Mohamed Ezzat — Portfolio
-   Type: Bricolage Grotesque (display), Geist (text), Geist Mono (labels),
-         IBM Plex Sans Arabic (Arabic line)
+   Type: Bricolage Grotesque (display), Geist (text), Geist Mono (labels)
    Palette: white paper / ink / baby-blue signal
    ========================================================================== */
 
 @font-face { font-family: "Bricolage"; src: url("../fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: "Geist"; src: url("../fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("../fonts/geist-mono.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Plex Arabic"; src: url("../fonts/plex-arabic.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
 
 :root {
   --paper: #ffffff;
@@ -33,7 +31,6 @@
   --f-display: "Bricolage", "Helvetica Neue", Arial, sans-serif;
   --f-text: "Geist", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --f-ar: "Plex Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
 
   --wrap: 1320px;
   --gutter: clamp(20px, 4vw, 48px);
@@ -141,7 +138,6 @@ ul, ol { padding: 0; list-style: none; }
 }
 .hero-title .hl { color: var(--signal-text); }
 .hero-lead { margin-top: 32px; max-width: 34em; font-size: clamp(1.02rem, 1.2vw, 1.15rem); color: var(--ink-2); }
-.hero-ar { margin-top: 16px; font: 500 1.05rem/1.6 var(--f-ar); color: var(--ink); text-align: left; }
 .hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
 
 .hero-visual { grid-column: 8 / 13; position: relative; height: clamp(380px, 42vw, 580px); margin-right: calc(-1 * min(var(--gutter), 48px)); }
@@ -149,7 +145,7 @@ ul, ol { padding: 0; list-style: none; }
 .hv img { width: 100%; height: auto; }
 .hv-back { top: 0; right: 0; width: 72%; opacity: 0.9; }
 .hv-main { top: 22%; left: -8%; width: 100%; }
-.hv-phone { bottom: 0; right: 6%; width: 27%; border-radius: 22px; border: 5px solid var(--ink); }
+.hv-third { bottom: 0; right: -2%; width: 54%; z-index: 2; }
 .hv-caption { position: absolute; left: -8%; bottom: 0; color: var(--ink-2); font-size: 0.68rem; }
 
 .browser { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; background: var(--ink-soft); }
@@ -412,7 +408,7 @@ section { position: relative; }
   .hero-actions .btn { width: 100%; justify-content: space-between; }
   .facts dd { font-size: 1.55rem; }
   .facts dd span { display: block; margin-top: 6px; font-size: 0.82rem; }
-  .hv-phone { width: 30%; right: 2%; border-width: 4px; border-radius: 16px; }
+  .hv-third { width: 58%; right: 0; }
   .service { grid-template-columns: 1fr; }
   .service-items, .service-body { grid-column: 1 / -1; }
   .pt-row { grid-template-columns: 1fr auto; gap: 6px 16px; }

@@ -76,16 +76,24 @@
     });
     if (status) status.textContent = "Showing " + shown + " project" + (shown === 1 ? "" : "s") + ".";
   };
+  /* Scroll to the first project shown for the chosen platform */
+  var scrollToProjects = function () {
+    if (!grid) return;
+    var first = grid.querySelector(".project:not([hidden])") || grid;
+    first.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  };
   chips.forEach(function (chip) {
-    chip.addEventListener("click", function () { applyFilter(chip.getAttribute("data-filter")); });
+    chip.addEventListener("click", function () {
+      applyFilter(chip.getAttribute("data-filter"));
+      scrollToProjects();
+    });
   });
 
   /* Platform table → jump to filtered work */
   document.querySelectorAll("[data-jump]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       applyFilter(btn.getAttribute("data-jump"));
-      var work = document.getElementById("work");
-      if (work) work.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      scrollToProjects();
     });
   });
 
