@@ -48,52 +48,19 @@
     window.matchMedia("(min-width: 901px)").addEventListener("change", closeMenu);
   }
 
-  /* ---------- Project filters ---------- */
+  /* ---------- Platform jump (chips + platform table) ---------- */
+  /* All projects stay visible; each button scrolls to its platform's first project. */
   var grid = document.querySelector("[data-projects]");
-  var chips = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
-  var status = document.querySelector("[data-filter-status]");
-  var applyFilter = function (value) {
-    if (!grid) return;
-    var shown = 0;
-    grid.querySelectorAll("[data-platform]").forEach(function (item) {
-      var match = value === "all" || item.getAttribute("data-platform") === value;
-      item.hidden = !match;
-      if (match) {
-        shown++;
-        if (item.classList.contains("reveal")) item.classList.add("is-in");
-      }
-    });
-    var index = grid.querySelector("[data-index]");
-    if (index) {
-      index.hidden = !index.querySelector("[data-platform]:not([hidden])");
-      if (!index.hidden) index.classList.add("is-in");
-    }
-    grid.classList.toggle("is-filtered", value !== "all");
-    chips.forEach(function (c) {
-      var on = c.getAttribute("data-filter") === value;
-      c.classList.toggle("is-active", on);
-      c.setAttribute("aria-pressed", String(on));
-    });
-    if (status) status.textContent = "Showing " + shown + " project" + (shown === 1 ? "" : "s") + ".";
-  };
-  /* Scroll to the first project shown for the chosen platform */
-  var scrollToProjects = function () {
-    if (!grid) return;
-    var first = grid.querySelector(".project:not([hidden])") || grid;
-    first.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-  };
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      applyFilter(chip.getAttribute("data-filter"));
-      scrollToProjects();
-    });
-  });
-
-  /* Platform table → jump to filtered work */
   document.querySelectorAll("[data-jump]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      applyFilter(btn.getAttribute("data-jump"));
-      scrollToProjects();
+      if (!grid) return;
+      var target = grid.querySelector('.project[data-platform="' + btn.getAttribute("data-jump") + '"]');
+      if (!target) return;
+      /* Ignore the reveal animation's temporary offset so the card lands just below the header. */
+      var shift = new DOMMatrixReadOnly(getComputedStyle(target).transform).m42 || 0;
+      var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      var y = target.getBoundingClientRect().top + window.pageYOffset - shift - pad;
+      window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
     });
   });
 
