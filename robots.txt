@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mohamed-ezzat-dev.github.io/mohamed-ezzat-portfolio/sitemap.xml
+Sitemap: https://mohamed-ezzat-dev.github.io/sitemap.xml
