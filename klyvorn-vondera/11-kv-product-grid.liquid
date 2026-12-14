@@ -1,0 +1,371 @@
+<!-- ==========================================================================
+  KLYVORN · 11. PRODUCT GRID (شبكة المنتجات)
+  - المنتجات تحت بعض في صفوف: على الموبايل منتجين في كل صف، على الكمبيوتر عدد الأعمدة من الإعدادات.
+  - زرار "عرض المزيد" بيظهر باقي المنتجات لو عددهم أكبر من العدد اللي اخترته.
+=========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+{% assign visible = section.settings.visible_count | default: 8 %}
+<section id="kv-grid-{{ section.id }}" class="kv-grid"{% if section.settings.rtl %} dir="rtl"{% endif %}>
+  <div class="kv-grid__container">
+    {% if section.settings.heading_dark != blank or section.settings.btn_text != blank %}
+      <div class="kv-grid__head">
+        <h2 class="kv-grid__title">
+          {{ section.settings.heading_dark | escape }}
+          {% if section.settings.heading_muted != blank %}<span>{{ section.settings.heading_muted | escape }}</span>{% endif %}
+        </h2>
+        {% if section.settings.btn_text != blank %}
+          <a class="kv-grid__all" href="{{ section.settings.btn_url | default: '/collections/all' }}">
+            {{ section.settings.btn_text | escape }}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="kv-grid__list">
+      {% for block in section.blocks %}
+        <article class="kv-grid__item{% if forloop.index > visible %} is-hidden{% endif %}" {{ block.shopify_attributes }}>
+          <div class="kv-grid__card">
+            <a class="kv-grid__media" href="{{ block.settings.url | default: '#' }}" tabindex="-1" aria-hidden="true">
+              {% if block.settings.image != blank %}
+                <img src="{{ block.settings.image | img_url: '900x' }}" alt="" loading="lazy">
+              {% else %}
+                <span class="kv-grid__placeholder"></span>
+              {% endif %}
+            </a>
+            {% if block.settings.badge != blank %}
+              <span class="kv-grid__badge">{{ block.settings.badge | escape }}</span>
+            {% endif %}
+            <a class="kv-grid__plus" href="{{ block.settings.url | default: '#' }}" aria-label="{{ block.settings.name | escape }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </a>
+          </div>
+          <div class="kv-grid__info">
+            <h3 class="kv-grid__name"><a href="{{ block.settings.url | default: '#' }}">{{ block.settings.name | escape }}</a></h3>
+            <p class="kv-grid__price">
+              {% if block.settings.old_price != blank %}<s>{{ block.settings.old_price | escape }} {{ block.settings.currency | escape }}</s>{% endif %}
+              <span>{{ block.settings.price | escape }} {{ block.settings.currency | escape }}</span>
+            </p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if section.blocks.size > visible %}
+      <div class="kv-grid__more-wrap">
+        <button type="button" class="kv-grid__more">
+          {{ section.settings.more_text | default: 'Show more' | escape }}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </button>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  #kv-grid-{{ section.id }} {
+    --kv-page: {{ section.settings.page_bg | default: '#F5F4F0' }};
+    --kv-card: {{ section.settings.card_bg | default: '#FFFFFF' }};
+    --kv-text: {{ section.settings.text_color | default: '#111111' }};
+    --kv-muted: {{ section.settings.muted_color | default: '#6D28D9' }};
+    --kv-body: {{ section.settings.body_color | default: '#292929' }};
+    --kv-accent: {{ section.settings.accent_color | default: '#6D28D9' }};
+    --kv-radius: {{ section.settings.radius | default: 32 }}px;
+    background: var(--kv-page);
+    color: var(--kv-text);
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    padding: {{ section.settings.padding_top | default: 80 }}px 16px {{ section.settings.padding_bottom | default: 80 }}px;
+    box-sizing: border-box;
+  }
+  #kv-grid-{{ section.id }} * { box-sizing: border-box; }
+  #kv-grid-{{ section.id }}[dir="rtl"] { font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif; }
+  #kv-grid-{{ section.id }} .kv-grid__container { max-width: 1824px; margin: 0 auto; padding: 0 32px; }
+  #kv-grid-{{ section.id }} .kv-grid__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 40px;
+    margin-bottom: 52px;
+  }
+  #kv-grid-{{ section.id }} .kv-grid__title {
+    margin: 0;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+    font-size: clamp(30px, 4vw, 76px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -.04em;
+  }
+  #kv-grid-{{ section.id }} .kv-grid__title span { color: var(--kv-muted); }
+  #kv-grid-{{ section.id }} a { color: inherit; text-decoration: none; }
+  #kv-grid-{{ section.id }} svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* زرار عرض الكل + زرار عرض المزيد */
+  #kv-grid-{{ section.id }} .kv-grid__all,
+  #kv-grid-{{ section.id }} .kv-grid__more {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    border-radius: 999px;
+    background: var(--kv-card);
+    border: 1px solid #BFC3C8;
+    color: var(--kv-text);
+    font: 500 19px 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  #kv-grid-{{ section.id }} .kv-grid__all svg,
+  #kv-grid-{{ section.id }} .kv-grid__more svg { width: 20px; height: 20px; transition: transform .25s ease; }
+  #kv-grid-{{ section.id }}[dir="rtl"] .kv-grid__all svg { transform: scaleX(-1); }
+  #kv-grid-{{ section.id }} .kv-grid__all:hover,
+  #kv-grid-{{ section.id }} .kv-grid__more:hover { background: var(--kv-accent); border-color: var(--kv-accent); color: #FFFFFF; }
+  #kv-grid-{{ section.id }} .kv-grid__all:hover svg { transform: translateX(3px); }
+  #kv-grid-{{ section.id }}[dir="rtl"] .kv-grid__all:hover svg { transform: scaleX(-1) translateX(3px); }
+  #kv-grid-{{ section.id }} .kv-grid__more:hover svg { transform: translateY(3px); }
+  #kv-grid-{{ section.id }} .kv-grid__more:focus-visible { outline: 2px solid var(--kv-accent); outline-offset: 3px; }
+  #kv-grid-{{ section.id }} .kv-grid__more-wrap { display: flex; justify-content: center; margin-top: 52px; }
+
+  /* الشبكة: المنتجات تحت بعض في صفوف */
+  #kv-grid-{{ section.id }} .kv-grid__list {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns | default: 4 }}, minmax(0, 1fr));
+    gap: 48px 36px;
+  }
+  #kv-grid-{{ section.id }} .kv-grid__item { min-width: 0; }
+  #kv-grid-{{ section.id }} .kv-grid__item.is-hidden { display: none; }
+  #kv-grid-{{ section.id }} .kv-grid__item.is-shown { animation: kv-grid-in-{{ section.id }} .45s ease both; }
+  @keyframes kv-grid-in-{{ section.id }} { from { opacity: 0; transform: translateY(12px); } }
+
+  #kv-grid-{{ section.id }} .kv-grid__card {
+    position: relative;
+    padding: 12px;
+    background: var(--kv-card);
+    border: 1px solid rgba(191, 195, 200, .5);
+    border-radius: var(--kv-radius);
+    box-shadow: 0 10px 30px rgba(17, 17, 17, .05);
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  #kv-grid-{{ section.id }} .kv-grid__item:hover .kv-grid__card {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(17, 17, 17, .1);
+  }
+  #kv-grid-{{ section.id }} .kv-grid__media {
+    display: block;
+    aspect-ratio: 1 / {{ section.settings.ratio | default: 100 | divided_by: 100.0 }};
+    border-radius: calc(var(--kv-radius) - 12px);
+    overflow: hidden;
+    background: #F5F4F0;
+  }
+  #kv-grid-{{ section.id }} .kv-grid__media img,
+  #kv-grid-{{ section.id }} .kv-grid__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+  }
+  #kv-grid-{{ section.id }} .kv-grid__placeholder { background: linear-gradient(135deg, #F5F4F0, #BFC3C8); }
+  #kv-grid-{{ section.id }} .kv-grid__item:hover .kv-grid__media img { transform: scale(1.05); }
+  #kv-grid-{{ section.id }} .kv-grid__badge {
+    position: absolute;
+    top: 26px;
+    left: 26px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--kv-accent);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  #kv-grid-{{ section.id }}[dir="rtl"] .kv-grid__badge { left: auto; right: 26px; }
+  #kv-grid-{{ section.id }} .kv-grid__plus {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #111111;
+    border: 1px solid rgba(191, 195, 200, .6);
+    box-shadow: 0 6px 16px rgba(17, 17, 17, .12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .25s ease, transform .25s ease, background .25s ease, color .25s ease;
+  }
+  #kv-grid-{{ section.id }}[dir="rtl"] .kv-grid__plus { right: auto; left: 24px; }
+  #kv-grid-{{ section.id }} .kv-grid__plus svg { width: 20px; height: 20px; }
+  #kv-grid-{{ section.id }} .kv-grid__item:hover .kv-grid__plus,
+  #kv-grid-{{ section.id }} .kv-grid__plus:focus-visible { opacity: 1; transform: none; }
+  #kv-grid-{{ section.id }} .kv-grid__plus:hover { background: var(--kv-accent); color: #FFFFFF; border-color: var(--kv-accent); }
+  #kv-grid-{{ section.id }} .kv-grid__info {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 6px 0;
+  }
+  #kv-grid-{{ section.id }} .kv-grid__name {
+    margin: 0;
+    font-size: clamp(16px, 1.2vw, 23px);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--kv-body);
+  }
+  #kv-grid-{{ section.id }} .kv-grid__name a:hover { color: var(--kv-accent); }
+  #kv-grid-{{ section.id }} .kv-grid__price {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    flex-shrink: 0;
+    font-size: clamp(16px, 1.2vw, 23px);
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    color: var(--kv-text);
+  }
+  #kv-grid-{{ section.id }}[dir="rtl"] .kv-grid__price { align-items: flex-start; }
+  #kv-grid-{{ section.id }} .kv-grid__price s { font-size: .78em; color: #292929; opacity: .6; }
+  #kv-grid-{{ section.id }} a:focus-visible { outline: 2px solid var(--kv-accent); outline-offset: 3px; border-radius: 12px; }
+
+  @media (max-width: 1100px) and (min-width: 900px) {
+    #kv-grid-{{ section.id }} .kv-grid__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  /* الموبايل: منتجين في كل صف */
+  @media (max-width: 899px) {
+    #kv-grid-{{ section.id }} { padding: {{ section.settings.mobile_padding | default: 48 }}px 12px; }
+    #kv-grid-{{ section.id }} .kv-grid__container { padding: 0; }
+    #kv-grid-{{ section.id }} .kv-grid__head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+      margin-bottom: 26px;
+      padding: 0 4px;
+    }
+    #kv-grid-{{ section.id }} .kv-grid__title { max-width: 9em; }
+    #kv-grid-{{ section.id }} .kv-grid__all,
+    #kv-grid-{{ section.id }} .kv-grid__more { padding: 11px 18px; font-size: 14px; gap: 8px; }
+    #kv-grid-{{ section.id }} .kv-grid__all svg,
+    #kv-grid-{{ section.id }} .kv-grid__more svg { width: 16px; height: 16px; }
+    #kv-grid-{{ section.id }} .kv-grid__more-wrap { margin-top: 32px; }
+    #kv-grid-{{ section.id }} .kv-grid__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 10px; }
+    #kv-grid-{{ section.id }} .kv-grid__item:hover .kv-grid__card { transform: none; }
+    #kv-grid-{{ section.id }} .kv-grid__card { padding: 6px; border-radius: 22px; }
+    #kv-grid-{{ section.id }} .kv-grid__media { border-radius: 16px; }
+    #kv-grid-{{ section.id }} .kv-grid__plus { opacity: 1; transform: none; right: 12px; bottom: 12px; width: 34px; height: 34px; }
+    #kv-grid-{{ section.id }}[dir="rtl"] .kv-grid__plus { left: 12px; }
+    #kv-grid-{{ section.id }} .kv-grid__plus svg { width: 16px; height: 16px; }
+    #kv-grid-{{ section.id }} .kv-grid__badge { top: 14px; left: 14px; padding: 4px 10px; font-size: 11px; }
+    #kv-grid-{{ section.id }}[dir="rtl"] .kv-grid__badge { right: 14px; }
+    #kv-grid-{{ section.id }} .kv-grid__info { flex-direction: column; gap: 4px; padding: 12px 4px 0; }
+    #kv-grid-{{ section.id }} .kv-grid__name,
+    #kv-grid-{{ section.id }} .kv-grid__price { font-size: 14px; }
+    #kv-grid-{{ section.id }} .kv-grid__price { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #kv-grid-{{ section.id }} .kv-grid__item.is-shown { animation: none; }
+  }
+</style>
+
+<script>
+  (function () {
+    var ID = '{{ section.id }}';
+    if (window['__kv_bound_grid_' + ID]) return;
+    window['__kv_bound_grid_' + ID] = true;
+
+    function start() {
+      var root = document.getElementById('kv-grid-' + ID);
+      if (!root) return;
+      var btn = root.querySelector('.kv-grid__more');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        root.querySelectorAll('.kv-grid__item.is-hidden').forEach(function (item) {
+          item.classList.remove('is-hidden');
+          item.classList.add('is-shown');
+        });
+        btn.parentNode.removeChild(btn);
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "KLYVORN Product Grid",
+  "tag": "section",
+  "class": "kv-grid-section",
+  "settings": [
+    { "type": "text", "id": "heading_dark", "label": "العنوان - الجزء الغامق", "default": "Shop all." },
+    { "type": "text", "id": "heading_muted", "label": "العنوان - الجزء المميز (بنفسجي)", "default": "Printed for you." },
+    { "type": "text", "id": "btn_text", "label": "نص زرار عرض الكل (فوق)", "default": "View all" },
+    { "type": "url", "id": "btn_url", "label": "رابط عرض الكل" },
+    { "type": "header", "content": "التخطيط" },
+    { "type": "range", "id": "columns", "label": "عدد المنتجات في الصف (كمبيوتر) - الموبايل دايماً 2", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "visible_count", "label": "عدد المنتجات اللي بتظهر قبل زرار عرض المزيد", "min": 2, "max": 24, "step": 1, "default": 8 },
+    { "type": "text", "id": "more_text", "label": "نص زرار عرض المزيد", "default": "Show more" },
+    { "type": "range", "id": "ratio", "label": "طول الصورة (100 = مربعة، 125 = طولية)", "min": 75, "max": 150, "step": 5, "default": 125, "unit": "%" },
+    { "type": "range", "id": "radius", "label": "استدارة حواف الكارت", "min": 12, "max": 48, "step": 2, "default": 32, "unit": "px" },
+    { "type": "header", "content": "الألوان" },
+    { "type": "color", "id": "page_bg", "label": "خلفية السكشن (Ivory)", "default": "#F5F4F0" },
+    { "type": "color", "id": "card_bg", "label": "خلفية الكارت (Pure White)", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "لون العنوان والسعر (Obsidian)", "default": "#111111" },
+    { "type": "color", "id": "muted_color", "label": "لون الجزء المميز من العنوان", "default": "#6D28D9" },
+    { "type": "color", "id": "body_color", "label": "لون اسم المنتج (Graphite)", "default": "#292929" },
+    { "type": "color", "id": "accent_color", "label": "اللون عند المرور والشارة (Violet)", "default": "#6D28D9" },
+    { "type": "header", "content": "المسافات" },
+    { "type": "range", "id": "padding_top", "label": "المسافة العلوية", "min": 0, "max": 160, "step": 5, "default": 80, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "المسافة السفلية", "min": 0, "max": 160, "step": 5, "default": 80, "unit": "px" },
+    { "type": "range", "id": "mobile_padding", "label": "المسافة على الموبايل", "min": 0, "max": 100, "step": 4, "default": 48, "unit": "px" },
+    { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "منتج",
+      "limit": 48,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "صورة المنتج" },
+        { "type": "text", "id": "name", "label": "اسم المنتج", "default": "Product name" },
+        { "type": "text", "id": "price", "label": "السعر", "default": "380.00" },
+        { "type": "text", "id": "old_price", "label": "السعر قبل الخصم (اختياري)" },
+        { "type": "text", "id": "currency", "label": "العملة", "default": "EGP" },
+        { "type": "text", "id": "badge", "label": "شارة (اختياري، مثلاً: New)" },
+        { "type": "url", "id": "url", "label": "رابط المنتج" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KLYVORN Product Grid",
+      "blocks": [
+        { "type": "product", "settings": { "name": "Oversized essential tee", "price": "380.00" } },
+        { "type": "product", "settings": { "name": "Heavyweight hoodie", "price": "420.00", "badge": "New" } },
+        { "type": "product", "settings": { "name": "Everyday tote bag", "price": "300.00" } },
+        { "type": "product", "settings": { "name": "Classic cap", "price": "340.00" } },
+        { "type": "product", "settings": { "name": "Graphic print tee", "price": "390.00", "old_price": "450.00" } },
+        { "type": "product", "settings": { "name": "Zip hoodie", "price": "480.00" } },
+        { "type": "product", "settings": { "name": "Printed mug", "price": "180.00" } },
+        { "type": "product", "settings": { "name": "Phone case", "price": "220.00" } },
+        { "type": "product", "settings": { "name": "Crewneck sweatshirt", "price": "440.00" } },
+        { "type": "product", "settings": { "name": "Bucket hat", "price": "260.00" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
