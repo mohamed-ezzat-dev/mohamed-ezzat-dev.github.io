@@ -24,6 +24,7 @@
     text-align: center;
     box-sizing: border-box;
     width: 100%;
+    box-shadow: 0 {{ section.settings.bleed | default: 24 }}px 0 0 {{ section.settings.bg_color | default: '#111111' }};
   }
   #kv-ann-{{ section.id }} .kv-ann__text {
     margin: 0;
@@ -50,6 +51,7 @@
     { "type": "color", "id": "bg_color", "label": "لون الخلفية", "default": "#111111" },
     { "type": "color", "id": "text_color", "label": "لون النص", "default": "#FFFFFF" },
     { "type": "range", "id": "padding", "label": "المسافة الداخلية", "min": 6, "max": 24, "step": 1, "default": 13, "unit": "px" },
+    { "type": "range", "id": "bleed", "label": "تغطية الفراغ اللي تحت الشريط بلونه (0 = إيقاف)", "min": 0, "max": 40, "step": 2, "default": 24, "unit": "px" },
     { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
   ],
   "presets": [ { "name": "KLYVORN Announcement Bar" } ]

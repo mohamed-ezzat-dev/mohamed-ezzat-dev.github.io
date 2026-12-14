@@ -69,6 +69,7 @@
     font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
     padding: {{ section.settings.padding_top | default: 0 }}px 14px {{ section.settings.padding_bottom | default: 14 }}px;
     box-sizing: border-box;
+    box-shadow: 0 -{{ section.settings.bleed | default: 24 }}px 0 0 var(--kv-page);
   }
   #kv-hero-{{ section.id }} * { box-sizing: border-box; }
   #kv-hero-{{ section.id }} .kv-hero__grid {
@@ -282,6 +283,7 @@
     { "type": "range", "id": "header_space", "label": "مسافة فوق المحتوى (مكان الهيدر العائم)", "min": 40, "max": 240, "step": 10, "default": 140, "unit": "px" },
     { "type": "range", "id": "padding_top", "label": "المسافة العلوية", "min": 0, "max": 100, "step": 2, "default": 0, "unit": "px" },
     { "type": "range", "id": "padding_bottom", "label": "المسافة السفلية", "min": 0, "max": 100, "step": 2, "default": 14, "unit": "px" },
+    { "type": "range", "id": "bleed", "label": "تغطية الفراغ اللي فوق الهيرو بلونه (0 = إيقاف)", "min": 0, "max": 40, "step": 2, "default": 24, "unit": "px" },
     { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
   ],
   "presets": [ { "name": "KLYVORN Split Hero" } ]
