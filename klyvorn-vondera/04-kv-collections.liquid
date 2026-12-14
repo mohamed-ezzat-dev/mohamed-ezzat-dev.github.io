@@ -1,0 +1,274 @@
+<!-- ==========================================================================
+  KLYVORN · 4. COLLECTIONS GRID (شبكة الكوليكشنز)
+=========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<section id="kv-col-{{ section.id }}" class="kv-col"{% if section.settings.rtl %} dir="rtl"{% endif %}>
+  <div class="kv-col__container">
+    <div class="kv-col__head">
+      <h2 class="kv-col__title">
+        {{ section.settings.heading_dark | escape }}
+        {% if section.settings.heading_muted != blank %}<span>{{ section.settings.heading_muted | escape }}</span>{% endif %}
+      </h2>
+      {% if section.settings.text != blank %}
+        <p class="kv-col__desc">{{ section.settings.text | escape }}</p>
+      {% endif %}
+    </div>
+
+    <div class="kv-col__grid">
+      {% for block in section.blocks %}
+        <a class="kv-col__item" href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
+          <div class="kv-col__media">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | img_url: '1400x' }}" alt="{{ block.settings.title | escape }}" loading="lazy">
+            {% else %}
+              <div class="kv-col__placeholder"></div>
+            {% endif %}
+            {% if block.settings.tag != blank %}
+              <span class="kv-col__tag">{{ block.settings.tag | escape }}</span>
+            {% endif %}
+            <h3 class="kv-col__name"><span class="kv-col__dot" aria-hidden="true"></span>{{ block.settings.title | escape }}</h3>
+          </div>
+          <div class="kv-col__info">
+            {% if block.settings.desc != blank %}
+              <p class="kv-col__text">{{ block.settings.desc | escape }}</p>
+            {% endif %}
+            <div class="kv-col__cta">
+              <span>{{ block.settings.link_text | escape }}</span>
+              <span class="kv-col__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  #kv-col-{{ section.id }} {
+    --kv-page: {{ section.settings.page_bg | default: '#E9E8E4' }};
+    --kv-card: {{ section.settings.card_bg | default: '#F5F4F0' }};
+    --kv-text: {{ section.settings.text_color | default: '#111111' }};
+    --kv-muted: {{ section.settings.muted_color | default: '#9C968C' }};
+    --kv-body: {{ section.settings.body_color | default: '#5F5B55' }};
+    --kv-accent: {{ section.settings.accent_color | default: '#6D28D9' }};
+    background: var(--kv-page);
+    color: var(--kv-text);
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    padding: {{ section.settings.padding_top | default: 90 }}px 16px {{ section.settings.padding_bottom | default: 90 }}px;
+    box-sizing: border-box;
+  }
+  #kv-col-{{ section.id }} * { box-sizing: border-box; }
+  #kv-col-{{ section.id }} .kv-col__container { max-width: 1414px; margin: 0 auto; }
+  #kv-col-{{ section.id }} .kv-col__head { text-align: center; margin: 0 auto 48px; }
+  #kv-col-{{ section.id }} .kv-col__title {
+    margin: 0;
+    font-size: clamp(40px, 4.6vw, 88px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.045em;
+  }
+  #kv-col-{{ section.id }} .kv-col__title span { color: var(--kv-muted); }
+  #kv-col-{{ section.id }} .kv-col__desc {
+    margin: 28px auto 0;
+    max-width: 580px;
+    font-size: clamp(17px, 1.15vw, 21px);
+    line-height: 1.55;
+    color: var(--kv-body);
+  }
+  #kv-col-{{ section.id }} .kv-col__grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns | default: 2 }}, minmax(0, 1fr));
+    gap: 14px;
+  }
+  #kv-col-{{ section.id }} .kv-col__item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+  }
+  #kv-col-{{ section.id }} .kv-col__media {
+    position: relative;
+    aspect-ratio: {{ section.settings.ratio | default: 21 }} / 10;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #CFCAC1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #kv-col-{{ section.id }} .kv-col__media img,
+  #kv-col-{{ section.id }} .kv-col__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+  }
+  #kv-col-{{ section.id }} .kv-col__placeholder { background: linear-gradient(135deg, #D8D3CA, #B9B2A6); }
+  #kv-col-{{ section.id }} .kv-col__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 17, 17, {{ section.settings.overlay | default: 18 | divided_by: 100.0 }});
+    pointer-events: none;
+  }
+  #kv-col-{{ section.id }} .kv-col__item:hover .kv-col__media img { transform: scale(1.04); }
+  #kv-col-{{ section.id }} .kv-col__name {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 20px;
+    font-size: clamp(32px, 2.6vw, 48px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    color: #FFFFFF;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .25);
+  }
+  #kv-col-{{ section.id }} .kv-col__dot {
+    width: .58em; height: .58em;
+    border-radius: 50%;
+    background: #FFFFFF;
+    flex-shrink: 0;
+  }
+  #kv-col-{{ section.id }} .kv-col__tag {
+    position: absolute;
+    z-index: 2;
+    top: 16px;
+    right: 16px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(17, 17, 17, .45);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  #kv-col-{{ section.id }}[dir="rtl"] .kv-col__tag { right: auto; left: 16px; }
+  #kv-col-{{ section.id }} .kv-col__info {
+    background: var(--kv-card);
+    border: 1px solid rgba(17, 17, 17, .06);
+    border-radius: 30px;
+    padding: 24px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    flex-grow: 1;
+  }
+  #kv-col-{{ section.id }} .kv-col__text {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--kv-body);
+  }
+  #kv-col-{{ section.id }} .kv-col__cta {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 17px;
+    font-weight: 500;
+  }
+  #kv-col-{{ section.id }} .kv-col__arrow {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(17, 17, 17, .18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  #kv-col-{{ section.id }} .kv-col__item:hover .kv-col__arrow {
+    background: var(--kv-accent);
+    border-color: var(--kv-accent);
+    color: #FFFFFF;
+  }
+  #kv-col-{{ section.id }} svg {
+    width: 18px; height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #kv-col-{{ section.id }}[dir="rtl"] svg { transform: scaleX(-1); }
+  #kv-col-{{ section.id }} .kv-col__item:focus-visible { outline: 2px solid var(--kv-accent); outline-offset: 4px; border-radius: 30px; }
+
+  @media (max-width: 899px) {
+    #kv-col-{{ section.id }} { padding: {{ section.settings.mobile_padding | default: 40 }}px 18px; }
+    #kv-col-{{ section.id }} .kv-col__head { margin-bottom: 30px; }
+    #kv-col-{{ section.id }} .kv-col__title span { display: block; }
+    #kv-col-{{ section.id }} .kv-col__desc { margin-top: 24px; }
+    #kv-col-{{ section.id }} .kv-col__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    #kv-col-{{ section.id }} .kv-col__media,
+    #kv-col-{{ section.id }} .kv-col__info { border-radius: 26px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "KLYVORN Collections Grid",
+  "tag": "section",
+  "class": "kv-col-section",
+  "settings": [
+    { "type": "text", "id": "heading_dark", "label": "العنوان - الجزء الغامق", "default": "Four collections." },
+    { "type": "text", "id": "heading_muted", "label": "العنوان - الجزء الرمادي", "default": "One standard." },
+    { "type": "textarea", "id": "text", "label": "الوصف", "default": "Every piece is held to the same promise: honest materials, careful construction and repairs for life." },
+    { "type": "header", "content": "التخطيط" },
+    { "type": "range", "id": "columns", "label": "عدد الأعمدة (ديسكتوب)", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "range", "id": "ratio", "label": "عرض الصورة بالنسبة لارتفاعها (×10)", "min": 10, "max": 25, "step": 1, "default": 21 },
+    { "type": "range", "id": "overlay", "label": "تغميق الصورة (%)", "min": 0, "max": 60, "step": 2, "default": 18 },
+    { "type": "header", "content": "الألوان" },
+    { "type": "color", "id": "page_bg", "label": "خلفية السكشن", "default": "#E9E8E4" },
+    { "type": "color", "id": "card_bg", "label": "خلفية كارت الوصف", "default": "#F5F4F0" },
+    { "type": "color", "id": "text_color", "label": "اللون الغامق", "default": "#111111" },
+    { "type": "color", "id": "muted_color", "label": "لون الجزء الرمادي من العنوان", "default": "#9C968C" },
+    { "type": "color", "id": "body_color", "label": "لون الوصف", "default": "#5F5B55" },
+    { "type": "color", "id": "accent_color", "label": "لون السهم عند المرور (البنفسجي)", "default": "#6D28D9" },
+    { "type": "header", "content": "المسافات" },
+    { "type": "range", "id": "padding_top", "label": "المسافة العلوية", "min": 0, "max": 160, "step": 5, "default": 90, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "المسافة السفلية", "min": 0, "max": 160, "step": 5, "default": 90, "unit": "px" },
+    { "type": "range", "id": "mobile_padding", "label": "المسافة على الموبايل", "min": 0, "max": 100, "step": 5, "default": 40, "unit": "px" },
+    { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "كوليكشن",
+      "limit": 8,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "الصورة" },
+        { "type": "text", "id": "title", "label": "اسم الكوليكشن", "default": "Outerwear" },
+        { "type": "text", "id": "tag", "label": "الشارة (فوق الصورة)", "default": "Cold days" },
+        { "type": "textarea", "id": "desc", "label": "الوصف", "default": "Our warmest layers, for the days that don't let up." },
+        { "type": "text", "id": "link_text", "label": "نص الرابط", "default": "Shop the collection" },
+        { "type": "url", "id": "url", "label": "رابط الكوليكشن" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KLYVORN Collections Grid",
+      "blocks": [
+        { "type": "collection", "settings": { "title": "Outerwear", "tag": "Cold days", "desc": "Our warmest layers, for the days that don't let up." } },
+        { "type": "collection", "settings": { "title": "Shells", "tag": "Rain & wind", "desc": "Light, packable protection that still breathes." } },
+        { "type": "collection", "settings": { "title": "Knitwear", "tag": "Mid layers", "desc": "Soft, warm layers made to be worn for years." } },
+        { "type": "collection", "settings": { "title": "Sneakers", "tag": "City", "desc": "Everyday pairs built for long days on your feet." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

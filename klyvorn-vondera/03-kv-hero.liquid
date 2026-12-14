@@ -1,0 +1,282 @@
+<!-- ==========================================================================
+  KLYVORN · 3. SPLIT HERO (الهيرو: نص + منتج مميز)
+=========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<section id="kv-hero-{{ section.id }}" class="kv-hero"{% if section.settings.rtl %} dir="rtl"{% endif %}>
+  <div class="kv-hero__grid">
+
+    <div class="kv-hero__card kv-hero__card--text">
+      <h1 class="kv-hero__title">
+        {{ section.settings.heading_dark | escape }}
+        {% if section.settings.heading_muted != blank %}<span>{{ section.settings.heading_muted | escape }}</span>{% endif %}
+      </h1>
+      {% if section.settings.text != blank %}
+        <p class="kv-hero__desc">{{ section.settings.text | escape }}</p>
+      {% endif %}
+      <div class="kv-hero__actions">
+        {% if section.settings.btn_text != blank %}
+          <a class="kv-hero__btn" href="{{ section.settings.btn_url | default: '#' }}">
+            <span>{{ section.settings.btn_text | escape }}</span>
+            <span class="kv-hero__btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        {% endif %}
+        {% if section.settings.link_text != blank %}
+          <a class="kv-hero__link" href="{{ section.settings.link_url | default: '#' }}">{{ section.settings.link_text | escape }}</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <a class="kv-hero__card kv-hero__card--product" href="{{ section.settings.product_url | default: '#' }}">
+      <div class="kv-hero__media">
+        {% if section.settings.image != blank %}
+          <img src="{{ section.settings.image | img_url: '1400x' }}" alt="{{ section.settings.product_title | escape }}" loading="eager">
+        {% else %}
+          <div class="kv-hero__placeholder">أضف صورة المنتج من الإعدادات</div>
+        {% endif %}
+      </div>
+      <div class="kv-hero__meta">
+        <div class="kv-hero__meta-text">
+          {% if section.settings.eyebrow != blank %}
+            <p class="kv-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {% endif %}
+          <p class="kv-hero__product">{{ section.settings.product_title | escape }}</p>
+        </div>
+        {% if section.settings.price != blank %}
+          <p class="kv-hero__price">{{ section.settings.price | escape }} {{ section.settings.currency | escape }}</p>
+        {% endif %}
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<style>
+  #kv-hero-{{ section.id }} {
+    --kv-page: {{ section.settings.page_bg | default: '#E9E8E4' }};
+    --kv-card: {{ section.settings.card_bg | default: '#F5F4F0' }};
+    --kv-text: {{ section.settings.text_color | default: '#111111' }};
+    --kv-muted: {{ section.settings.muted_color | default: '#9C968C' }};
+    --kv-body: {{ section.settings.body_color | default: '#5F5B55' }};
+    --kv-accent: {{ section.settings.accent_color | default: '#6D28D9' }};
+    background: var(--kv-page);
+    color: var(--kv-text);
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    padding: {{ section.settings.padding_top | default: 0 }}px 14px {{ section.settings.padding_bottom | default: 14 }}px;
+    box-sizing: border-box;
+  }
+  #kv-hero-{{ section.id }} * { box-sizing: border-box; }
+  #kv-hero-{{ section.id }} .kv-hero__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__card {
+    background: var(--kv-card);
+    border-radius: 40px;
+    min-height: max(720px, calc(100vh - 60px));
+    padding: {{ section.settings.header_space | default: 140 }}px 56px 56px;
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__card--text {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__title {
+    margin: 0;
+    font-size: clamp(46px, 5.7vw, 112px);
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -.045em;
+    max-width: 8.2em;
+    color: var(--kv-text);
+  }
+  #kv-hero-{{ section.id }} .kv-hero__title span { display: block; color: var(--kv-muted); }
+  #kv-hero-{{ section.id }} .kv-hero__desc {
+    margin: 36px 0 0;
+    max-width: 620px;
+    font-size: clamp(17px, 1.15vw, 21px);
+    line-height: 1.6;
+    color: var(--kv-body);
+  }
+  #kv-hero-{{ section.id }} .kv-hero__actions {
+    margin-top: 44px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 12px 12px 26px;
+    background: var(--kv-text);
+    color: #FFFFFF;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .25s ease, transform .25s ease;
+  }
+  #kv-hero-{{ section.id }}[dir="rtl"] .kv-hero__btn { padding: 12px 26px 12px 12px; }
+  #kv-hero-{{ section.id }} .kv-hero__btn:hover { background: var(--kv-accent); transform: translateY(-2px); }
+  #kv-hero-{{ section.id }} .kv-hero__btn-icon {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: var(--kv-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .25s ease;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__btn:hover .kv-hero__btn-icon { transform: translateX(3px); }
+  #kv-hero-{{ section.id }}[dir="rtl"] .kv-hero__btn:hover .kv-hero__btn-icon { transform: translateX(-3px); }
+  #kv-hero-{{ section.id }} svg {
+    width: 20px; height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #kv-hero-{{ section.id }}[dir="rtl"] svg { transform: scaleX(-1); }
+  #kv-hero-{{ section.id }} .kv-hero__link {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--kv-text);
+    text-decoration: none;
+    padding: 12px 0;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat;
+    transition: background-size .3s ease;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__link:hover { background-size: 100% 1px; }
+
+  #kv-hero-{{ section.id }} .kv-hero__card--product {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding-left: 32px;
+    padding-right: 32px;
+    padding-bottom: 40px;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__media {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__media img {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform .5s ease;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__card--product:hover .kv-hero__media img { transform: scale(1.03); }
+  #kv-hero-{{ section.id }} .kv-hero__placeholder {
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 3 / 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: #E4E1DA;
+    color: #6B665E;
+    font-size: 15px;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__meta-text { min-width: 0; }
+  #kv-hero-{{ section.id }} .kv-hero__eyebrow {
+    margin: 0 0 10px;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--kv-body);
+  }
+  #kv-hero-{{ section.id }} .kv-hero__product {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  #kv-hero-{{ section.id }} .kv-hero__price {
+    margin: 0;
+    font-size: clamp(28px, 2.3vw, 44px);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    white-space: nowrap;
+    direction: ltr;
+  }
+
+  @media (max-width: 899px) {
+    #kv-hero-{{ section.id }} { padding: 0 6px 8px; }
+    #kv-hero-{{ section.id }} .kv-hero__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    #kv-hero-{{ section.id }} .kv-hero__card {
+      min-height: 0;
+      border-radius: 32px;
+      padding: 40px 22px 36px;
+    }
+    #kv-hero-{{ section.id }} .kv-hero__desc { margin-top: 26px; }
+    #kv-hero-{{ section.id }} .kv-hero__actions { margin-top: 40px; gap: 18px 28px; }
+    #kv-hero-{{ section.id }} .kv-hero__link { padding: 4px 10px; }
+    #kv-hero-{{ section.id }} .kv-hero__card--product { gap: 28px; padding: 96px 22px 32px; }
+    #kv-hero-{{ section.id }} .kv-hero__meta { flex-direction: column; align-items: flex-start; gap: 14px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "KLYVORN Split Hero",
+  "tag": "section",
+  "class": "kv-hero-section",
+  "settings": [
+    { "type": "header", "content": "النص (الكارت الشمال)" },
+    { "type": "text", "id": "heading_dark", "label": "العنوان - الجزء الغامق", "default": "Made for the" },
+    { "type": "text", "id": "heading_muted", "label": "العنوان - الجزء الرمادي", "default": "days you go further." },
+    { "type": "textarea", "id": "text", "label": "الوصف", "default": "Everyday essentials, built properly and made to last. Considered materials, honest prices and a promise to repair what you love." },
+    { "type": "text", "id": "btn_text", "label": "نص الزرار", "default": "Shop the collection" },
+    { "type": "url", "id": "btn_url", "label": "رابط الزرار" },
+    { "type": "text", "id": "link_text", "label": "نص الرابط الثانوي", "default": "Meet the spotlight" },
+    { "type": "url", "id": "link_url", "label": "رابط الرابط الثانوي" },
+    { "type": "header", "content": "المنتج المميز (الكارت اليمين)" },
+    { "type": "image_picker", "id": "image", "label": "صورة المنتج" },
+    { "type": "text", "id": "eyebrow", "label": "السطر الصغير فوق الاسم", "default": "Featured · Everyday sneakers — White" },
+    { "type": "text", "id": "product_title", "label": "اسم المنتج", "default": "Our warmest piece yet, in white." },
+    { "type": "text", "id": "price", "label": "السعر", "default": "199.00" },
+    { "type": "text", "id": "currency", "label": "العملة", "default": "EGP" },
+    { "type": "url", "id": "product_url", "label": "رابط المنتج" },
+    { "type": "header", "content": "الألوان" },
+    { "type": "color", "id": "page_bg", "label": "خلفية الصفحة (حوالين الكروت)", "default": "#E9E8E4" },
+    { "type": "color", "id": "card_bg", "label": "خلفية الكروت", "default": "#F5F4F0" },
+    { "type": "color", "id": "text_color", "label": "اللون الغامق (العنوان والزرار)", "default": "#111111" },
+    { "type": "color", "id": "muted_color", "label": "لون الجزء الرمادي من العنوان", "default": "#9C968C" },
+    { "type": "color", "id": "body_color", "label": "لون الوصف", "default": "#5F5B55" },
+    { "type": "color", "id": "accent_color", "label": "لون الزرار عند المرور (البنفسجي)", "default": "#6D28D9" },
+    { "type": "header", "content": "المسافات" },
+    { "type": "range", "id": "header_space", "label": "مسافة فوق المحتوى (مكان الهيدر العائم)", "min": 40, "max": 240, "step": 10, "default": 140, "unit": "px" },
+    { "type": "range", "id": "padding_top", "label": "المسافة العلوية", "min": 0, "max": 100, "step": 2, "default": 0, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "المسافة السفلية", "min": 0, "max": 100, "step": 2, "default": 14, "unit": "px" },
+    { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
+  ],
+  "presets": [ { "name": "KLYVORN Split Hero" } ]
+}
+{% endschema %}
