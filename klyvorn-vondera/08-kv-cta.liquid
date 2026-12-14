@@ -1,0 +1,205 @@
+<!-- ==========================================================================
+  KLYVORN · 8. CTA BANNER (بانر دعوة للشراء)
+  - كارت كبير بحواف دائرية: صورة خلفية + طبقة غامقة + عنوان + وصف + زرار.
+  - من غير صورة: الكارت بيبقى Graphite.
+=========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<section id="kv-cta-{{ section.id }}" class="kv-cta"{% if section.settings.rtl %} dir="rtl"{% endif %}>
+  <div class="kv-cta__card">
+    {% if section.settings.image != blank %}
+      <img class="kv-cta__img"
+           src="{{ section.settings.image | img_url: '1800x' }}"
+           alt="{{ section.settings.image_alt | default: '' | escape }}"
+           loading="lazy">
+    {% endif %}
+    <div class="kv-cta__shade" aria-hidden="true"></div>
+
+    <div class="kv-cta__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="kv-cta__eyebrow"><span aria-hidden="true"></span>{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h2 class="kv-cta__title">{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.text != blank %}
+        <p class="kv-cta__text">{{ section.settings.text | escape }}</p>
+      {% endif %}
+      {% if section.settings.button_label != blank %}
+        <a class="kv-cta__btn" href="{{ section.settings.button_link | default: '/collections/all' }}">
+          {{ section.settings.button_label | escape }}
+          <span class="kv-cta__arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  #kv-cta-{{ section.id }} {
+    --kv-page: {{ section.settings.page_bg | default: '#F5F4F0' }};
+    --kv-card: {{ section.settings.card_bg | default: '#292929' }};
+    --kv-shade: {{ section.settings.shade_color | default: '#111111' }};
+    --kv-text: {{ section.settings.text_color | default: '#FFFFFF' }};
+    --kv-muted: {{ section.settings.muted_color | default: '#BFC3C8' }};
+    --kv-accent: {{ section.settings.accent_color | default: '#6D28D9' }};
+    --kv-radius: {{ section.settings.radius | default: 48 }}px;
+    background: var(--kv-page);
+    padding: {{ section.settings.padding_top | default: 40 }}px 24px {{ section.settings.padding_bottom | default: 80 }}px;
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    box-sizing: border-box;
+  }
+  #kv-cta-{{ section.id }} * { box-sizing: border-box; }
+  #kv-cta-{{ section.id }}[dir="rtl"] { font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif; }
+
+  #kv-cta-{{ section.id }} .kv-cta__card {
+    position: relative;
+    isolation: isolate;
+    max-width: 1824px;
+    min-height: {{ section.settings.height | default: 620 }}px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: var(--kv-radius);
+    background: var(--kv-card);
+    color: var(--kv-text);
+    text-align: center;
+  }
+  #kv-cta-{{ section.id }} .kv-cta__img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #kv-cta-{{ section.id }} .kv-cta__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--kv-shade);
+    opacity: {{ section.settings.overlay | default: 45 | divided_by: 100.0 }};
+  }
+
+  #kv-cta-{{ section.id }} .kv-cta__content {
+    max-width: 860px;
+    padding: 64px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #kv-cta-{{ section.id }} .kv-cta__eyebrow {
+    margin: 0 0 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border: 1px solid rgba(191, 195, 200, .4);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--kv-muted);
+  }
+  #kv-cta-{{ section.id }} .kv-cta__eyebrow span {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--kv-accent);
+  }
+  #kv-cta-{{ section.id }} .kv-cta__title {
+    margin: 0;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+    font-size: clamp(40px, 6.4vw, 112px);
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -.045em;
+  }
+  #kv-cta-{{ section.id }} .kv-cta__text {
+    margin: 24px 0 0;
+    max-width: 560px;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--kv-muted);
+  }
+  #kv-cta-{{ section.id }} .kv-cta__btn {
+    margin-top: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 8px 8px 28px;
+    border-radius: 999px;
+    background: var(--kv-accent);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .25s ease, color .25s ease;
+  }
+  #kv-cta-{{ section.id }}[dir="rtl"] .kv-cta__btn { padding: 8px 28px 8px 8px; }
+  #kv-cta-{{ section.id }} .kv-cta__arrow {
+    width: 42px; height: 42px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #111111;
+    transition: background .25s ease, color .25s ease, transform .25s ease;
+  }
+  #kv-cta-{{ section.id }}[dir="rtl"] .kv-cta__arrow svg { transform: scaleX(-1); }
+  #kv-cta-{{ section.id }} .kv-cta__btn:hover { background: #FFFFFF; color: #111111; }
+  #kv-cta-{{ section.id }} .kv-cta__btn:hover .kv-cta__arrow { background: var(--kv-accent); color: #FFFFFF; transform: rotate(-45deg); }
+  #kv-cta-{{ section.id }}[dir="rtl"] .kv-cta__btn:hover .kv-cta__arrow { transform: rotate(45deg); }
+  #kv-cta-{{ section.id }} .kv-cta__btn:focus-visible { outline: 3px solid var(--kv-muted); outline-offset: 3px; }
+
+  @media (max-width: 899px) {
+    #kv-cta-{{ section.id }} { padding: {{ section.settings.mobile_padding | default: 24 }}px 12px; }
+    #kv-cta-{{ section.id }} .kv-cta__card { min-height: {{ section.settings.mobile_height | default: 380 }}px; border-radius: 32px; }
+    #kv-cta-{{ section.id }} .kv-cta__content { padding: 44px 20px; }
+    #kv-cta-{{ section.id }} .kv-cta__eyebrow { margin-bottom: 16px; font-size: 11px; padding: 6px 12px; }
+    #kv-cta-{{ section.id }} .kv-cta__text { margin-top: 16px; font-size: 15px; }
+    #kv-cta-{{ section.id }} .kv-cta__btn { margin-top: 24px; font-size: 15px; padding-inline-start: 22px; }
+    #kv-cta-{{ section.id }} .kv-cta__arrow { width: 36px; height: 36px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "KLYVORN CTA Banner",
+  "tag": "section",
+  "class": "kv-cta-section",
+  "settings": [
+    { "type": "header", "content": "المحتوى" },
+    { "type": "image_picker", "id": "image", "label": "صورة الخلفية (اختياري)" },
+    { "type": "text", "id": "image_alt", "label": "وصف الصورة (Alt)" },
+    { "type": "text", "id": "eyebrow", "label": "نص صغير فوق العنوان (اختياري)" },
+    { "type": "text", "id": "heading", "label": "العنوان", "default": "Find your layer." },
+    { "type": "textarea", "id": "text", "label": "الوصف", "default": "Free delivery over 3,000 EGP. Free returns for 30 days." },
+    { "type": "text", "id": "button_label", "label": "نص الزرار", "default": "Shop the collection" },
+    { "type": "url", "id": "button_link", "label": "لينك الزرار" },
+    { "type": "header", "content": "الشكل" },
+    { "type": "range", "id": "overlay", "label": "غمقان الطبقة فوق الصورة", "min": 0, "max": 90, "step": 5, "default": 45, "unit": "%" },
+    { "type": "range", "id": "height", "label": "ارتفاع الكارت (كمبيوتر)", "min": 360, "max": 900, "step": 20, "default": 620, "unit": "px" },
+    { "type": "range", "id": "mobile_height", "label": "ارتفاع الكارت (موبايل)", "min": 260, "max": 640, "step": 20, "default": 380, "unit": "px" },
+    { "type": "range", "id": "radius", "label": "استدارة الحواف", "min": 0, "max": 64, "step": 4, "default": 48, "unit": "px" },
+    { "type": "header", "content": "الألوان" },
+    { "type": "color", "id": "page_bg", "label": "خلفية السكشن (Ivory)", "default": "#F5F4F0" },
+    { "type": "color", "id": "card_bg", "label": "خلفية الكارت من غير صورة (Graphite)", "default": "#292929" },
+    { "type": "color", "id": "shade_color", "label": "لون الطبقة فوق الصورة (Obsidian)", "default": "#111111" },
+    { "type": "color", "id": "text_color", "label": "لون العنوان", "default": "#FFFFFF" },
+    { "type": "color", "id": "muted_color", "label": "لون الوصف (Platinum)", "default": "#BFC3C8" },
+    { "type": "color", "id": "accent_color", "label": "لون الزرار (Violet)", "default": "#6D28D9" },
+    { "type": "header", "content": "المسافات" },
+    { "type": "range", "id": "padding_top", "label": "المسافة العلوية", "min": 0, "max": 160, "step": 5, "default": 40, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "المسافة السفلية", "min": 0, "max": 160, "step": 5, "default": 80, "unit": "px" },
+    { "type": "range", "id": "mobile_padding", "label": "المسافة على الموبايل", "min": 0, "max": 80, "step": 4, "default": 24, "unit": "px" },
+    { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
+  ],
+  "presets": [
+    { "name": "KLYVORN CTA Banner" }
+  ]
+}
+{% endschema %}
