@@ -3,7 +3,7 @@
 =========================================================================== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <section id="kv-col-{{ section.id }}" class="kv-col"{% if section.settings.rtl %} dir="rtl"{% endif %}>
   <div class="kv-col__container">
@@ -50,11 +50,11 @@
 
 <style>
   #kv-col-{{ section.id }} {
-    --kv-page: {{ section.settings.page_bg | default: '#E9E8E4' }};
-    --kv-card: {{ section.settings.card_bg | default: '#F5F4F0' }};
+    --kv-page: {{ section.settings.page_bg | default: '#F5F4F0' }};
+    --kv-card: {{ section.settings.card_bg | default: '#FFFFFF' }};
     --kv-text: {{ section.settings.text_color | default: '#111111' }};
-    --kv-muted: {{ section.settings.muted_color | default: '#9C968C' }};
-    --kv-body: {{ section.settings.body_color | default: '#5F5B55' }};
+    --kv-muted: {{ section.settings.muted_color | default: '#8A8F96' }};
+    --kv-body: {{ section.settings.body_color | default: '#292929' }};
     --kv-accent: {{ section.settings.accent_color | default: '#6D28D9' }};
     background: var(--kv-page);
     color: var(--kv-text);
@@ -67,10 +67,11 @@
   #kv-col-{{ section.id }} .kv-col__head { text-align: center; margin: 0 auto 48px; }
   #kv-col-{{ section.id }} .kv-col__title {
     margin: 0;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
     font-size: clamp(40px, 4.6vw, 88px);
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -.045em;
+    letter-spacing: -.04em;
   }
   #kv-col-{{ section.id }} .kv-col__title span { color: var(--kv-muted); }
   #kv-col-{{ section.id }} .kv-col__desc {
@@ -98,7 +99,7 @@
     aspect-ratio: {{ section.settings.ratio | default: 21 }} / 10;
     border-radius: 30px;
     overflow: hidden;
-    background: #CFCAC1;
+    background: #BFC3C8;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -112,7 +113,7 @@
     object-fit: cover;
     transition: transform .6s ease;
   }
-  #kv-col-{{ section.id }} .kv-col__placeholder { background: linear-gradient(135deg, #D8D3CA, #B9B2A6); }
+  #kv-col-{{ section.id }} .kv-col__placeholder { background: linear-gradient(135deg, #BFC3C8, #292929); }
   #kv-col-{{ section.id }} .kv-col__media::after {
     content: "";
     position: absolute;
@@ -129,6 +130,7 @@
     align-items: center;
     gap: 12px;
     padding: 0 20px;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
     font-size: clamp(32px, 2.6vw, 48px);
     font-weight: 700;
     letter-spacing: -.035em;
@@ -158,7 +160,7 @@
   #kv-col-{{ section.id }}[dir="rtl"] .kv-col__tag { right: auto; left: 16px; }
   #kv-col-{{ section.id }} .kv-col__info {
     background: var(--kv-card);
-    border: 1px solid rgba(17, 17, 17, .06);
+    border: 1px solid rgba(191, 195, 200, .6);
     border-radius: 30px;
     padding: 24px 22px 22px;
     display: flex;
@@ -184,7 +186,7 @@
   #kv-col-{{ section.id }} .kv-col__arrow {
     width: 40px; height: 40px;
     border-radius: 50%;
-    border: 1px solid rgba(17, 17, 17, .18);
+    border: 1px solid #BFC3C8;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -232,11 +234,11 @@
     { "type": "range", "id": "ratio", "label": "عرض الصورة بالنسبة لارتفاعها (×10)", "min": 10, "max": 25, "step": 1, "default": 21 },
     { "type": "range", "id": "overlay", "label": "تغميق الصورة (%)", "min": 0, "max": 60, "step": 2, "default": 18 },
     { "type": "header", "content": "الألوان" },
-    { "type": "color", "id": "page_bg", "label": "خلفية السكشن", "default": "#E9E8E4" },
-    { "type": "color", "id": "card_bg", "label": "خلفية كارت الوصف", "default": "#F5F4F0" },
+    { "type": "color", "id": "page_bg", "label": "خلفية السكشن", "default": "#F5F4F0" },
+    { "type": "color", "id": "card_bg", "label": "خلفية كارت الوصف", "default": "#FFFFFF" },
     { "type": "color", "id": "text_color", "label": "اللون الغامق", "default": "#111111" },
-    { "type": "color", "id": "muted_color", "label": "لون الجزء الرمادي من العنوان", "default": "#9C968C" },
-    { "type": "color", "id": "body_color", "label": "لون الوصف", "default": "#5F5B55" },
+    { "type": "color", "id": "muted_color", "label": "لون الجزء الرمادي من العنوان", "default": "#8A8F96" },
+    { "type": "color", "id": "body_color", "label": "لون الوصف", "default": "#292929" },
     { "type": "color", "id": "accent_color", "label": "لون السهم عند المرور (البنفسجي)", "default": "#6D28D9" },
     { "type": "header", "content": "المسافات" },
     { "type": "range", "id": "padding_top", "label": "المسافة العلوية", "min": 0, "max": 160, "step": 5, "default": 90, "unit": "px" },
