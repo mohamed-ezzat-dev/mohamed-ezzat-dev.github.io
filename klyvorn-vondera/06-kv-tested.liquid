@@ -1,0 +1,261 @@
+<!-- ==========================================================================
+  KLYVORN · 6. TESTED / STATS PANEL (لوحة الأرقام والإحصائيات)
+=========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<section id="kv-test-{{ section.id }}" class="kv-test"{% if section.settings.rtl %} dir="rtl"{% endif %}>
+  <div class="kv-test__panel">
+    <div class="kv-test__head">
+      {% if section.settings.show_mark %}
+        <span class="kv-test__mark" aria-hidden="true"><span></span></span>
+      {% endif %}
+      <h2 class="kv-test__title">
+        {{ section.settings.heading_dark | escape }}
+        {% if section.settings.heading_muted != blank %}<span>{{ section.settings.heading_muted | escape }}</span>{% endif %}
+      </h2>
+      {% if section.settings.text != blank %}
+        <p class="kv-test__desc">{{ section.settings.text | escape }}</p>
+      {% endif %}
+    </div>
+
+    {% if section.blocks.size > 0 %}
+      <dl class="kv-test__stats">
+        {% for block in section.blocks %}
+          <div class="kv-test__stat" {{ block.shopify_attributes }}>
+            <dt>{{ block.settings.label | escape }}</dt>
+            <dd>{{ block.settings.value | escape }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    {% endif %}
+
+    {% if section.settings.show_media %}
+      <div class="kv-test__media">
+        {% if section.settings.image != blank %}
+          <img src="{{ section.settings.image | img_url: '2000x' }}" alt="{{ section.settings.image_alt | escape }}" loading="lazy">
+        {% else %}
+          <div class="kv-test__placeholder"></div>
+        {% endif %}
+        {% if section.settings.badge != blank %}
+          <span class="kv-test__badge"><span class="kv-test__badge-dot" aria-hidden="true"></span>{{ section.settings.badge | escape }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  #kv-test-{{ section.id }} {
+    --kv-page: {{ section.settings.page_bg | default: '#F5F4F0' }};
+    --kv-panel: {{ section.settings.panel_bg | default: '#111111' }};
+    --kv-text: {{ section.settings.text_color | default: '#FFFFFF' }};
+    --kv-muted: {{ section.settings.muted_color | default: '#BFC3C8' }};
+    --kv-accent: {{ section.settings.accent_color | default: '#6D28D9' }};
+    background: var(--kv-page);
+    color: var(--kv-text);
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    padding: {{ section.settings.padding_top | default: 14 }}px 14px {{ section.settings.padding_bottom | default: 14 }}px;
+    box-sizing: border-box;
+  }
+  #kv-test-{{ section.id }} * { box-sizing: border-box; }
+  #kv-test-{{ section.id }} .kv-test__panel {
+    background: var(--kv-panel);
+    border-radius: 48px;
+    padding: 110px 76px 76px;
+  }
+  #kv-test-{{ section.id }} .kv-test__head {
+    max-width: 1240px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #kv-test-{{ section.id }} .kv-test__mark {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+  #kv-test-{{ section.id }} .kv-test__mark span {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--kv-accent);
+  }
+  #kv-test-{{ section.id }} .kv-test__title {
+    margin: 0;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+    font-size: clamp(34px, 5.4vw, 104px);
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -.04em;
+    color: var(--kv-text);
+  }
+  #kv-test-{{ section.id }} .kv-test__title span { display: block; color: var(--kv-muted); }
+  #kv-test-{{ section.id }} .kv-test__desc {
+    margin: 30px auto 0;
+    max-width: 830px;
+    font-size: clamp(16px, 1.45vw, 27px);
+    line-height: 1.55;
+    color: var(--kv-muted);
+  }
+
+  #kv-test-{{ section.id }} .kv-test__stats {
+    margin: 84px 0 0;
+    display: grid;
+    grid-template-columns: repeat({{ section.blocks.size | at_most: 4 | at_least: 1 }}, minmax(0, 1fr));
+    border: 1px solid rgba(191, 195, 200, .12);
+    border-radius: 40px;
+    overflow: hidden;
+  }
+  #kv-test-{{ section.id }} .kv-test__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 34px 36px 36px;
+    border-inline-start: 1px solid rgba(191, 195, 200, .22);
+    min-width: 0;
+  }
+  #kv-test-{{ section.id }} .kv-test__stat:first-child { border-inline-start: 0; }
+  #kv-test-{{ section.id }} .kv-test__stat dd {
+    margin: 0;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+    font-size: clamp(32px, 4.2vw, 80px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.04em;
+    color: var(--kv-text);
+    white-space: nowrap;
+  }
+  #kv-test-{{ section.id }} .kv-test__stat dt {
+    font-size: clamp(14px, 1.15vw, 21px);
+    font-weight: 500;
+    color: var(--kv-muted);
+  }
+
+  #kv-test-{{ section.id }} .kv-test__media {
+    position: relative;
+    margin-top: 76px;
+    aspect-ratio: {{ section.settings.ratio | default: 26 }} / 10;
+    border-radius: 36px;
+    overflow: hidden;
+    background: #292929;
+  }
+  #kv-test-{{ section.id }} .kv-test__media img,
+  #kv-test-{{ section.id }} .kv-test__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #kv-test-{{ section.id }} .kv-test__placeholder {
+    background:
+      radial-gradient(circle at 30% 110%, rgba(109, 40, 217, .55), transparent 55%),
+      linear-gradient(135deg, #292929, #111111);
+  }
+  #kv-test-{{ section.id }} .kv-test__badge {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 18px 11px 14px;
+    border-radius: 999px;
+    background: rgba(245, 244, 240, .88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #111111;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  #kv-test-{{ section.id }}[dir="rtl"] .kv-test__badge { left: auto; right: 24px; padding: 11px 14px 11px 18px; }
+  #kv-test-{{ section.id }} .kv-test__badge-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--kv-accent);
+    box-shadow: 0 0 0 4px rgba(109, 40, 217, .18);
+  }
+
+  @media (max-width: 899px) {
+    #kv-test-{{ section.id }} { padding: {{ section.settings.padding_top | default: 14 }}px 8px {{ section.settings.padding_bottom | default: 14 }}px; }
+    #kv-test-{{ section.id }} .kv-test__panel { border-radius: 32px; padding: 48px 18px 18px; }
+    #kv-test-{{ section.id }} .kv-test__mark { width: 32px; height: 32px; border-radius: 8px; margin-bottom: 22px; }
+    #kv-test-{{ section.id }} .kv-test__mark span { width: 14px; height: 14px; }
+    #kv-test-{{ section.id }} .kv-test__title span { display: inline; }
+    #kv-test-{{ section.id }} .kv-test__desc { margin-top: 22px; }
+    #kv-test-{{ section.id }} .kv-test__stats {
+      margin-top: 36px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 0;
+      border-radius: 0;
+    }
+    #kv-test-{{ section.id }} .kv-test__stat { padding: 24px 20px; border-inline-start: 0; }
+    #kv-test-{{ section.id }} .kv-test__stat:nth-child(2n) { border-inline-start: 1px solid rgba(191, 195, 200, .22); }
+    #kv-test-{{ section.id }} .kv-test__stat:nth-child(n+3) { border-top: 1px solid rgba(191, 195, 200, .22); }
+    #kv-test-{{ section.id }} .kv-test__stat dd { font-size: 30px; }
+    #kv-test-{{ section.id }} .kv-test__stat dt { font-size: 13px; }
+    #kv-test-{{ section.id }} .kv-test__media { margin-top: 28px; aspect-ratio: 4 / 3; border-radius: 24px; }
+    #kv-test-{{ section.id }} .kv-test__badge { left: 14px; bottom: 14px; font-size: 14px; padding: 8px 14px 8px 11px; }
+    #kv-test-{{ section.id }}[dir="rtl"] .kv-test__badge { right: 14px; padding: 8px 11px 8px 14px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "KLYVORN Stats Panel",
+  "tag": "section",
+  "class": "kv-test-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_mark", "label": "إظهار رمز اللوجو فوق العنوان", "default": true },
+    { "type": "text", "id": "heading_dark", "label": "العنوان - الجزء الأبيض", "default": "Tested where it counts." },
+    { "type": "text", "id": "heading_muted", "label": "العنوان - الجزء الفضي", "default": "Every piece, every season." },
+    { "type": "textarea", "id": "text", "label": "الوصف", "default": "Before anything reaches the shop it goes through months of real use. These are the numbers we hold ourselves to." },
+    { "type": "header", "content": "الصورة تحت الأرقام" },
+    { "type": "checkbox", "id": "show_media", "label": "إظهار الصورة", "default": true },
+    { "type": "image_picker", "id": "image", "label": "الصورة" },
+    { "type": "text", "id": "image_alt", "label": "وصف الصورة (لقارئات الشاشة)" },
+    { "type": "text", "id": "badge", "label": "الشارة على الصورة", "default": "Field test · winter 2026" },
+    { "type": "range", "id": "ratio", "label": "عرض الصورة بالنسبة لارتفاعها على الديسكتوب (×10)", "min": 12, "max": 32, "step": 1, "default": 26 },
+    { "type": "header", "content": "الألوان" },
+    { "type": "color", "id": "page_bg", "label": "خلفية حوالين اللوحة (Ivory)", "default": "#F5F4F0" },
+    { "type": "color", "id": "panel_bg", "label": "خلفية اللوحة (Obsidian)", "default": "#111111" },
+    { "type": "color", "id": "text_color", "label": "لون العنوان والأرقام", "default": "#FFFFFF" },
+    { "type": "color", "id": "muted_color", "label": "لون الجزء الفضي والوصف (Platinum)", "default": "#BFC3C8" },
+    { "type": "color", "id": "accent_color", "label": "نقطة اللوجو والشارة (البنفسجي)", "default": "#6D28D9" },
+    { "type": "header", "content": "المسافات" },
+    { "type": "range", "id": "padding_top", "label": "المسافة العلوية", "min": 0, "max": 120, "step": 2, "default": 14, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "المسافة السفلية", "min": 0, "max": 120, "step": 2, "default": 14, "unit": "px" },
+    { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "رقم",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "value", "label": "الرقم", "default": "100%" },
+        { "type": "text", "id": "label", "label": "الوصف تحت الرقم", "default": "Label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KLYVORN Stats Panel",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "−25°C", "label": "Comfort rating" } },
+        { "type": "stat", "settings": { "value": "100%", "label": "Recycled fills" } },
+        { "type": "stat", "settings": { "value": "4.9★", "label": "Average review" } },
+        { "type": "stat", "settings": { "value": "10 yrs", "label": "Repair promise" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
