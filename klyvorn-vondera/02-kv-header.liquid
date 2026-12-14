@@ -59,8 +59,9 @@
 
 <style>
   #kv-header-{{ section.id }} {
-    --kv-bg: {{ section.settings.bar_bg | default: '#FFFFFF' }};
-    --kv-text: {{ section.settings.text_color | default: '#111111' }};
+    --kv-bg: {{ section.settings.bar_bg | default: '#111111' }};
+    --kv-text: {{ section.settings.text_color | default: '#FFFFFF' }};
+    --kv-wrap: {{ section.settings.wrap_bg | default: '#111111' }};
     --kv-accent: {{ section.settings.accent_color | default: '#6D28D9' }};
     --kv-h: 92px;
     position: relative;
@@ -70,6 +71,7 @@
     color: var(--kv-text);
   }
   #kv-header-{{ section.id }} * { box-sizing: border-box; }
+  #kv-header-{{ section.id }}:not(.kv-hwrap--overlap) { background: var(--kv-wrap); }
   #kv-header-{{ section.id }}.kv-hwrap--overlap { margin-bottom: calc(var(--kv-h) * -1); }
   #kv-header-{{ section.id }} .kv-header {
     position: absolute;
@@ -88,9 +90,9 @@
     align-items: center;
     gap: 24px;
     background: var(--kv-bg);
-    border: 1px solid rgba(191, 195, 200, .6);
+    border: 1px solid rgba(191, 195, 200, .22);
     border-radius: 999px;
-    box-shadow: 0 12px 32px rgba(17, 17, 17, .08), 0 1px 2px rgba(17, 17, 17, .04);
+    box-shadow: 0 14px 36px rgba(17, 17, 17, .28);
   }
   #kv-header-{{ section.id }}[dir="rtl"] .kv-header__bar { padding: 0 20px 0 24px; }
   #kv-header-{{ section.id }} a { color: inherit; text-decoration: none; }
@@ -104,7 +106,7 @@
   #kv-header-{{ section.id }} .kv-header__mark {
     width: 30px; height: 30px;
     border-radius: 8px;
-    background: #111111;
+    background: var(--kv-text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -134,7 +136,7 @@
     border-radius: 999px;
     transition: background .2s ease;
   }
-  #kv-header-{{ section.id }} .kv-header__nav a:hover { background: rgba(17, 17, 17, .06); }
+  #kv-header-{{ section.id }} .kv-header__nav a:hover { background: #292929; }
   #kv-header-{{ section.id }} .kv-header__icons {
     display: flex;
     align-items: center;
@@ -151,7 +153,7 @@
     transition: background .2s ease, color .2s ease;
     cursor: pointer;
   }
-  #kv-header-{{ section.id }} .kv-header__icon:hover { background: rgba(17, 17, 17, .06); }
+  #kv-header-{{ section.id }} .kv-header__icon:hover { background: #292929; }
   #kv-header-{{ section.id }} svg {
     width: 22px; height: 22px;
     fill: none;
@@ -164,20 +166,20 @@
   #kv-header-{{ section.id }} .kv-header__burger {
     list-style: none;
     width: 50px; height: 50px;
-    background: #F5F4F0;
-    border: 1px solid rgba(191, 195, 200, .6);
+    background: #292929;
+    border: 1px solid rgba(191, 195, 200, .22);
   }
   #kv-header-{{ section.id }} .kv-header__burger::-webkit-details-marker { display: none; }
-  #kv-header-{{ section.id }} .kv-header__menu[open] .kv-header__burger { background: #111111; color: #FFFFFF; }
+  #kv-header-{{ section.id }} .kv-header__menu[open] .kv-header__burger { background: #FFFFFF; color: #111111; }
   #kv-header-{{ section.id }} .kv-header__drawer {
     position: absolute;
     top: calc(100% + 10px);
     left: 0; right: 0;
     padding: 10px;
     background: var(--kv-bg);
-    border: 1px solid rgba(191, 195, 200, .6);
+    border: 1px solid rgba(191, 195, 200, .22);
     border-radius: 26px;
-    box-shadow: 0 18px 40px rgba(17, 17, 17, .12);
+    box-shadow: 0 18px 40px rgba(17, 17, 17, .3);
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -188,12 +190,12 @@
     padding: 15px 18px;
     border-radius: 16px;
   }
-  #kv-header-{{ section.id }} .kv-header__drawer a:hover { background: #F5F4F0; }
+  #kv-header-{{ section.id }} .kv-header__drawer a:hover { background: #292929; }
   #kv-header-{{ section.id }} a:focus-visible,
   #kv-header-{{ section.id }} summary:focus-visible { outline: 2px solid var(--kv-accent); outline-offset: 2px; }
 
   @media (max-width: 899px) {
-    #kv-header-{{ section.id }} { --kv-h: 80px; }
+    #kv-header-{{ section.id }} { --kv-h: 80px; background: var(--kv-wrap); }
     #kv-header-{{ section.id }}.kv-hwrap--overlap { margin-bottom: 0; }
     #kv-header-{{ section.id }} .kv-header { padding: 12px 8px 0; }
     #kv-header-{{ section.id }} .kv-header__bar {
@@ -267,8 +269,9 @@
     { "type": "checkbox", "id": "overlap", "label": "الهيدر يطفو فوق السكشن اللي تحته (ديسكتوب)", "default": true },
     { "type": "checkbox", "id": "sticky", "label": "تثبيت الهيدر أثناء التمرير", "default": true },
     { "type": "range", "id": "max_width", "label": "أقصى عرض للهيدر", "min": 900, "max": 1600, "step": 10, "default": 1410, "unit": "px" },
-    { "type": "color", "id": "bar_bg", "label": "لون خلفية الهيدر", "default": "#FFFFFF" },
-    { "type": "color", "id": "text_color", "label": "لون النصوص", "default": "#111111" },
+    { "type": "color", "id": "bar_bg", "label": "لون خلفية الهيدر (Obsidian)", "default": "#111111" },
+    { "type": "color", "id": "text_color", "label": "لون النصوص والرمز", "default": "#FFFFFF" },
+    { "type": "color", "id": "wrap_bg", "label": "الخلفية حوالين الهيدر (لما ما يطفوش)", "default": "#111111" },
     { "type": "color", "id": "accent_color", "label": "لون نقطة اللوجو (البنفسجي)", "default": "#6D28D9" },
     { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
   ],

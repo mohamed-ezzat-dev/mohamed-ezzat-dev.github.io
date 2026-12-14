@@ -57,13 +57,13 @@
 
 <style>
   #kv-hero-{{ section.id }} {
-    --kv-page: {{ section.settings.page_bg | default: '#F5F4F0' }};
-    --kv-card: {{ section.settings.card_bg | default: '#FFFFFF' }};
-    --kv-text: {{ section.settings.text_color | default: '#111111' }};
-    --kv-muted: {{ section.settings.muted_color | default: '#8A8F96' }};
-    --kv-body: {{ section.settings.body_color | default: '#292929' }};
+    --kv-page: {{ section.settings.page_bg | default: '#111111' }};
+    --kv-card: {{ section.settings.card_bg | default: '#292929' }};
+    --kv-text: {{ section.settings.text_color | default: '#FFFFFF' }};
+    --kv-muted: {{ section.settings.muted_color | default: '#BFC3C8' }};
+    --kv-body: {{ section.settings.body_color | default: '#BFC3C8' }};
     --kv-btn: {{ section.settings.btn_color | default: '#6D28D9' }};
-    --kv-btn-hover: {{ section.settings.btn_hover_color | default: '#111111' }};
+    --kv-btn-hover: {{ section.settings.btn_hover_color | default: '#FFFFFF' }};
     background: var(--kv-page);
     color: var(--kv-text);
     font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
@@ -79,7 +79,7 @@
   #kv-hero-{{ section.id }} .kv-hero__card {
     background: var(--kv-card);
     border-radius: 40px;
-    border: 1px solid rgba(191, 195, 200, .45);
+    border: 1px solid rgba(191, 195, 200, .14);
     min-height: max(720px, calc(100vh - 60px));
     padding: {{ section.settings.header_space | default: 140 }}px 56px 56px;
     color: inherit;
@@ -123,6 +123,7 @@
     padding: 12px 12px 12px 26px;
     background: var(--kv-btn);
     color: #FFFFFF;
+    border: 1px solid var(--kv-btn);
     border-radius: 999px;
     font-size: 18px;
     font-weight: 600;
@@ -130,19 +131,19 @@
     transition: background .25s ease, transform .25s ease;
   }
   #kv-hero-{{ section.id }}[dir="rtl"] .kv-hero__btn { padding: 12px 26px 12px 12px; }
-  #kv-hero-{{ section.id }} .kv-hero__btn:hover { background: var(--kv-btn-hover); transform: translateY(-2px); }
+  #kv-hero-{{ section.id }} .kv-hero__btn:hover { background: var(--kv-btn-hover); border-color: var(--kv-btn-hover); color: #111111; transform: translateY(-2px); }
   #kv-hero-{{ section.id }} .kv-hero__btn-icon {
     width: 50px; height: 50px;
     border-radius: 50%;
     background: #FFFFFF;
-    color: var(--kv-text);
+    color: #111111;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     transition: transform .25s ease;
   }
-  #kv-hero-{{ section.id }} .kv-hero__btn:hover .kv-hero__btn-icon { transform: translateX(3px); }
-  #kv-hero-{{ section.id }}[dir="rtl"] .kv-hero__btn:hover .kv-hero__btn-icon { transform: translateX(-3px); }
+  #kv-hero-{{ section.id }} .kv-hero__btn:hover .kv-hero__btn-icon { transform: translateX(3px); background: var(--kv-btn); color: #FFFFFF; }
+  #kv-hero-{{ section.id }}[dir="rtl"] .kv-hero__btn:hover .kv-hero__btn-icon { transform: translateX(-3px); background: var(--kv-btn); color: #FFFFFF; }
   #kv-hero-{{ section.id }} svg {
     width: 20px; height: 20px;
     fill: none;
@@ -196,8 +197,8 @@
     justify-content: center;
     text-align: center;
     padding: 20px;
-    background: #F5F4F0;
-    color: #292929;
+    background: #111111;
+    color: #BFC3C8;
     border: 1px dashed #BFC3C8;
     font-size: 15px;
   }
@@ -210,8 +211,8 @@
   #kv-hero-{{ section.id }} .kv-hero__meta-text { min-width: 0; }
   #kv-hero-{{ section.id }} .kv-hero__eyebrow {
     margin: 0 0 10px;
-    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
     font-size: 12px;
+    font-weight: 500;
     letter-spacing: .2em;
     text-transform: uppercase;
     color: var(--kv-body);
@@ -256,7 +257,7 @@
   "settings": [
     { "type": "header", "content": "النص (الكارت الشمال)" },
     { "type": "text", "id": "heading_dark", "label": "العنوان - الجزء الغامق", "default": "Made for the" },
-    { "type": "text", "id": "heading_muted", "label": "العنوان - الجزء الرمادي", "default": "days you go further." },
+    { "type": "text", "id": "heading_muted", "label": "العنوان - الجزء الفضي", "default": "days you go further." },
     { "type": "textarea", "id": "text", "label": "الوصف", "default": "Everyday essentials, built properly and made to last. Considered materials, honest prices and a promise to repair what you love." },
     { "type": "text", "id": "btn_text", "label": "نص الزرار", "default": "Shop the collection" },
     { "type": "url", "id": "btn_url", "label": "رابط الزرار" },
@@ -270,13 +271,13 @@
     { "type": "text", "id": "currency", "label": "العملة", "default": "EGP" },
     { "type": "url", "id": "product_url", "label": "رابط المنتج" },
     { "type": "header", "content": "الألوان" },
-    { "type": "color", "id": "page_bg", "label": "خلفية الصفحة (حوالين الكروت)", "default": "#F5F4F0" },
-    { "type": "color", "id": "card_bg", "label": "خلفية الكروت", "default": "#FFFFFF" },
-    { "type": "color", "id": "text_color", "label": "اللون الغامق (العنوان والسعر)", "default": "#111111" },
-    { "type": "color", "id": "muted_color", "label": "لون الجزء الرمادي من العنوان", "default": "#8A8F96" },
-    { "type": "color", "id": "body_color", "label": "لون الوصف", "default": "#292929" },
+    { "type": "color", "id": "page_bg", "label": "خلفية السكشن (Obsidian)", "default": "#111111" },
+    { "type": "color", "id": "card_bg", "label": "خلفية الكروت (Graphite)", "default": "#292929" },
+    { "type": "color", "id": "text_color", "label": "لون العنوان والسعر", "default": "#FFFFFF" },
+    { "type": "color", "id": "muted_color", "label": "لون الجزء الفضي من العنوان (Platinum)", "default": "#BFC3C8" },
+    { "type": "color", "id": "body_color", "label": "لون الوصف", "default": "#BFC3C8" },
     { "type": "color", "id": "btn_color", "label": "لون الزرار الأساسي (البنفسجي)", "default": "#6D28D9" },
-    { "type": "color", "id": "btn_hover_color", "label": "لون الزرار عند المرور", "default": "#111111" },
+    { "type": "color", "id": "btn_hover_color", "label": "لون الزرار عند المرور", "default": "#FFFFFF" },
     { "type": "header", "content": "المسافات" },
     { "type": "range", "id": "header_space", "label": "مسافة فوق المحتوى (مكان الهيدر العائم)", "min": 40, "max": 240, "step": 10, "default": 140, "unit": "px" },
     { "type": "range", "id": "padding_top", "label": "المسافة العلوية", "min": 0, "max": 100, "step": 2, "default": 0, "unit": "px" },
