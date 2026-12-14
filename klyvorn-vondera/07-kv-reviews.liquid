@@ -1,0 +1,213 @@
+<!-- ==========================================================================
+  KLYVORN · 7. CUSTOMER REVIEWS (آراء العملاء)
+  - صفين كروت بيتحركوا لوحدهم في اتجاهين عكس بعض، وبيقفوا لما الماوس يقف عليهم.
+  - لو الحركة مقفولة: الصفين بيتسحبوا بالإيد.
+=========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<section id="kv-rev-{{ section.id }}" class="kv-rev{% if section.settings.auto_scroll %} kv-rev--auto{% endif %}"{% if section.settings.rtl %} dir="rtl"{% endif %}>
+  <div class="kv-rev__head">
+    <h2 class="kv-rev__title">
+      {{ section.settings.heading_dark | escape }}
+      {% if section.settings.heading_muted != blank %}<span>{{ section.settings.heading_muted | escape }}</span>{% endif %}
+    </h2>
+  </div>
+
+  {% for row in (0..1) %}
+    <div class="kv-rev__row kv-rev__row--{{ row }}">
+      <div class="kv-rev__track">
+        {% for copy in (1..2) %}
+          {% unless copy == 2 and section.settings.auto_scroll == false %}
+          <ul class="kv-rev__group" role="list"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+            {% for block in section.blocks %}
+              {% assign r = forloop.index0 | modulo: 2 %}
+              {% if r == row %}
+                <li class="kv-rev__card"{% if copy == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                  {% assign stars = block.settings.stars | default: 5 %}
+                  <p class="kv-rev__stars" aria-label="{{ stars }} / 5">
+                    {% for i in (1..5) %}<span{% if i > stars %} class="is-off"{% endif %} aria-hidden="true">★</span>{% endfor %}
+                  </p>
+                  <blockquote class="kv-rev__quote">{{ block.settings.text | escape }}</blockquote>
+                  <p class="kv-rev__meta">
+                    <strong>{{ block.settings.name | escape }}</strong>
+                    {% if block.settings.product != blank %}<span>{{ block.settings.product | escape }}</span>{% endif %}
+                  </p>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</section>
+
+<style>
+  #kv-rev-{{ section.id }} {
+    --kv-page: {{ section.settings.page_bg | default: '#F5F4F0' }};
+    --kv-card: {{ section.settings.card_bg | default: '#FFFFFF' }};
+    --kv-text: {{ section.settings.text_color | default: '#111111' }};
+    --kv-muted: {{ section.settings.muted_color | default: '#6D28D9' }};
+    --kv-body: {{ section.settings.body_color | default: '#292929' }};
+    --kv-star: {{ section.settings.star_color | default: '#6D28D9' }};
+    --kv-speed: {{ section.settings.speed | default: 60 }}s;
+    background: var(--kv-page);
+    color: var(--kv-text);
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    padding: {{ section.settings.padding_top | default: 80 }}px 0 {{ section.settings.padding_bottom | default: 80 }}px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  #kv-rev-{{ section.id }} * { box-sizing: border-box; }
+  #kv-rev-{{ section.id }} .kv-rev__head { max-width: 1824px; margin: 0 auto 56px; padding: 0 48px; }
+  #kv-rev-{{ section.id }} .kv-rev__title {
+    margin: 0;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+    font-size: clamp(34px, 5.4vw, 104px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.045em;
+  }
+  #kv-rev-{{ section.id }} .kv-rev__title span { color: var(--kv-muted); }
+
+  #kv-rev-{{ section.id }} .kv-rev__row { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
+  #kv-rev-{{ section.id }} .kv-rev__row::-webkit-scrollbar { display: none; }
+  #kv-rev-{{ section.id }} .kv-rev__row + .kv-rev__row { margin-top: 18px; }
+  #kv-rev-{{ section.id }} .kv-rev__track { display: flex; width: max-content; }
+  #kv-rev-{{ section.id }} .kv-rev__group {
+    display: flex;
+    gap: 18px;
+    margin: 0;
+    padding: 0 18px 0 0;
+    list-style: none;
+  }
+  #kv-rev-{{ section.id }}[dir="rtl"] .kv-rev__group { padding: 0 0 0 18px; }
+  #kv-rev-{{ section.id }}:not(.kv-rev--auto) .kv-rev__group { padding-inline-start: 48px; }
+
+  #kv-rev-{{ section.id }}.kv-rev--auto .kv-rev__row { overflow: hidden; scroll-snap-type: none; }
+  #kv-rev-{{ section.id }}.kv-rev--auto .kv-rev__track { animation: kv-rev-{{ section.id }} var(--kv-speed) linear infinite; }
+  #kv-rev-{{ section.id }}.kv-rev--auto .kv-rev__row--1 .kv-rev__track { animation-direction: reverse; }
+  #kv-rev-{{ section.id }}.kv-rev--auto .kv-rev__row:hover .kv-rev__track,
+  #kv-rev-{{ section.id }}.kv-rev--auto .kv-rev__row:focus-within .kv-rev__track { animation-play-state: paused; }
+  @keyframes kv-rev-{{ section.id }} { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  #kv-rev-{{ section.id }}[dir="rtl"].kv-rev--auto .kv-rev__track { animation-name: kv-rev-rtl-{{ section.id }}; }
+  @keyframes kv-rev-rtl-{{ section.id }} { from { transform: translateX(0); } to { transform: translateX(50%); } }
+
+  #kv-rev-{{ section.id }} .kv-rev__card {
+    width: 500px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 34px 34px 30px;
+    background: var(--kv-card);
+    border: 1px solid rgba(191, 195, 200, .5);
+    border-radius: 34px;
+    scroll-snap-align: start;
+  }
+  #kv-rev-{{ section.id }} .kv-rev__stars {
+    margin: 0 0 22px;
+    display: flex;
+    gap: 3px;
+    font-size: 19px;
+    line-height: 1;
+    color: var(--kv-star);
+  }
+  #kv-rev-{{ section.id }} .kv-rev__stars .is-off { color: #BFC3C8; }
+  #kv-rev-{{ section.id }} .kv-rev__quote {
+    margin: 0 0 26px;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--kv-body);
+  }
+  #kv-rev-{{ section.id }} .kv-rev__meta {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 19px;
+  }
+  #kv-rev-{{ section.id }} .kv-rev__meta strong { font-weight: 600; color: var(--kv-text); }
+  #kv-rev-{{ section.id }} .kv-rev__meta span { color: var(--kv-body); opacity: .75; text-align: end; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #kv-rev-{{ section.id }}.kv-rev--auto .kv-rev__track { animation: none; }
+    #kv-rev-{{ section.id }}.kv-rev--auto .kv-rev__row { overflow-x: auto; }
+    #kv-rev-{{ section.id }}.kv-rev--auto .kv-rev__group[aria-hidden="true"] { display: none; }
+  }
+
+  @media (max-width: 899px) {
+    #kv-rev-{{ section.id }} { padding: {{ section.settings.mobile_padding | default: 48 }}px 0; }
+    #kv-rev-{{ section.id }} .kv-rev__head { margin-bottom: 28px; padding: 0 16px; }
+    #kv-rev-{{ section.id }} .kv-rev__title span { display: block; }
+    #kv-rev-{{ section.id }} .kv-rev__row + .kv-rev__row { margin-top: 10px; }
+    #kv-rev-{{ section.id }} .kv-rev__group { gap: 10px; padding: 0 10px 0 0; }
+    #kv-rev-{{ section.id }}[dir="rtl"] .kv-rev__group { padding: 0 0 0 10px; }
+    #kv-rev-{{ section.id }}:not(.kv-rev--auto) .kv-rev__group { padding-inline-start: 16px; }
+    #kv-rev-{{ section.id }} .kv-rev__card { width: 240px; padding: 20px 18px 18px; border-radius: 22px; }
+    #kv-rev-{{ section.id }} .kv-rev__stars { font-size: 13px; margin-bottom: 14px; }
+    #kv-rev-{{ section.id }} .kv-rev__quote { font-size: 15px; margin-bottom: 16px; }
+    #kv-rev-{{ section.id }} .kv-rev__meta { font-size: 12px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "KLYVORN Reviews",
+  "tag": "section",
+  "class": "kv-rev-section",
+  "settings": [
+    { "type": "text", "id": "heading_dark", "label": "العنوان - الجزء الغامق", "default": "Out there with" },
+    { "type": "text", "id": "heading_muted", "label": "العنوان - الجزء المميز (بنفسجي)", "default": "thousands of you." },
+    { "type": "header", "content": "الحركة" },
+    { "type": "checkbox", "id": "auto_scroll", "label": "الصفين يتحركوا لوحدهم (لو مقفول: سحب بالإيد)", "default": true },
+    { "type": "range", "id": "speed", "label": "مدة اللفة الكاملة (أكبر = أبطأ)", "min": 20, "max": 120, "step": 5, "default": 60, "unit": "s" },
+    { "type": "header", "content": "الألوان" },
+    { "type": "color", "id": "page_bg", "label": "خلفية السكشن (Ivory)", "default": "#F5F4F0" },
+    { "type": "color", "id": "card_bg", "label": "خلفية الكارت (Pure White)", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "لون العنوان والاسم", "default": "#111111" },
+    { "type": "color", "id": "muted_color", "label": "لون الجزء المميز من العنوان", "default": "#6D28D9" },
+    { "type": "color", "id": "body_color", "label": "لون نص الرأي واسم المنتج", "default": "#292929" },
+    { "type": "color", "id": "star_color", "label": "لون النجوم (البنفسجي)", "default": "#6D28D9" },
+    { "type": "header", "content": "المسافات" },
+    { "type": "range", "id": "padding_top", "label": "المسافة العلوية", "min": 0, "max": 160, "step": 5, "default": 80, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "المسافة السفلية", "min": 0, "max": 160, "step": 5, "default": 80, "unit": "px" },
+    { "type": "range", "id": "mobile_padding", "label": "المسافة على الموبايل", "min": 0, "max": 100, "step": 4, "default": 48, "unit": "px" },
+    { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "رأي عميل",
+      "limit": 16,
+      "settings": [
+        { "type": "range", "id": "stars", "label": "عدد النجوم", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "text", "label": "نص الرأي", "default": "Customer review text." },
+        { "type": "text", "id": "name", "label": "اسم العميل", "default": "Customer name" },
+        { "type": "text", "id": "product", "label": "اسم المنتج (اختياري)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KLYVORN Reviews",
+      "blocks": [
+        { "type": "review", "settings": { "text": "Warm without the bulk. I stopped checking the forecast.", "name": "Nour A.", "product": "Down Parka" } },
+        { "type": "review", "settings": { "text": "Sent it in for a zip repair. Back in a week, free.", "name": "Karim T.", "product": "3L Shell" } },
+        { "type": "review", "settings": { "text": "The color is even better in person.", "name": "Maya S.", "product": "Puffer Jacket" } },
+        { "type": "review", "settings": { "text": "Packs into its own pocket and lives in my bag.", "name": "Hana Y.", "product": "Down Vest" } },
+        { "type": "review", "settings": { "text": "My commute jacket and my weekend jacket. One coat.", "name": "Omar H.", "product": "Down Parka" } },
+        { "type": "review", "settings": { "text": "Fleece that still looks new after a whole winter.", "name": "Youssef R.", "product": "Pile Fleece" } },
+        { "type": "review", "settings": { "text": "Swapped a size in two days, no questions asked.", "name": "Lina M.", "product": "Fleece" } },
+        { "type": "review", "settings": { "text": "Three weeks of travel and never cold.", "name": "Dina F.", "product": "Down Jacket" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
