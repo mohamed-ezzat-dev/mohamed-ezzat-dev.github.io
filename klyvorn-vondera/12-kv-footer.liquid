@@ -1,0 +1,426 @@
+<!-- ==========================================================================
+  KLYVORN · 12. FOOTER (الفوتر)
+  - Obsidian بحواف دائرية من فوق: عنوان + زرار، اللوجو والسوشيال، أعمدة لينكات (بلوكات)،
+    بيانات التواصل، اسم البراند كبير، وشريط سفلي فيه الحقوق ووسائل الدفع وتبديل اللغة.
+=========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<footer id="kv-foot-{{ section.id }}" class="kv-foot"{% if section.settings.rtl %} dir="rtl"{% endif %}>
+  <div class="kv-foot__panel">
+
+    {% if section.settings.cta_heading != blank %}
+      <div class="kv-foot__cta">
+        <h2 class="kv-foot__cta-title">
+          {{ section.settings.cta_heading | escape }}
+          {% if section.settings.cta_muted != blank %}<span>{{ section.settings.cta_muted | escape }}</span>{% endif %}
+        </h2>
+        {% if section.settings.cta_label != blank %}
+          <a class="kv-foot__btn" href="{{ section.settings.cta_link | default: '/collections/all' }}">
+            {{ section.settings.cta_label | escape }}
+            <span class="kv-foot__btn-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="kv-foot__main">
+      <div class="kv-foot__brand">
+        <a class="kv-foot__logo" href="/" aria-label="{{ section.settings.brand_name | default: 'KLYVORN' | escape }}">
+          {% if section.settings.logo != blank %}
+            <img src="{{ section.settings.logo | img_url: '400x' }}" alt="{{ section.settings.brand_name | escape }}" loading="lazy">
+          {% else %}
+            <span class="kv-foot__mark" aria-hidden="true"><i></i></span>
+            <span class="kv-foot__name">{{ section.settings.brand_name | default: 'KLYVORN' | escape }}</span>
+          {% endif %}
+        </a>
+        {% if section.settings.tagline != blank %}
+          <p class="kv-foot__tagline">{{ section.settings.tagline | escape }}</p>
+        {% endif %}
+
+        <ul class="kv-foot__social" role="list">
+          {% if section.settings.instagram != blank %}
+            <li><a href="{{ section.settings.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" class="f"/></svg>
+            </a></li>
+          {% endif %}
+          {% if section.settings.facebook != blank %}
+            <li><a href="{{ section.settings.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg>
+            </a></li>
+          {% endif %}
+          {% if section.settings.tiktok != blank %}
+            <li><a href="{{ section.settings.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.4 5 4.7"/></svg>
+            </a></li>
+          {% endif %}
+          {% if section.settings.whatsapp != blank %}
+            <li><a href="{{ section.settings.whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.5c0 3.3 3.2 6.5 6.5 6.5l1-1.6-2-1-1 .8c-1.1-.5-2-1.4-2.5-2.5l.8-1-1-2z"/></svg>
+            </a></li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div class="kv-foot__cols">
+        {% for block in section.blocks %}
+          <nav class="kv-foot__col" aria-label="{{ block.settings.title | escape }}" {{ block.shopify_attributes }}>
+            <h3 class="kv-foot__col-title">{{ block.settings.title | escape }}</h3>
+            <ul role="list">
+              {% for i in (1..6) %}
+                {% capture lk %}label_{{ i }}{% endcapture %}
+                {% capture uk %}url_{{ i }}{% endcapture %}
+                {% if block.settings[lk] != blank %}
+                  <li><a href="{{ block.settings[uk] | default: '#' }}">{{ block.settings[lk] | escape }}</a></li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </nav>
+        {% endfor %}
+
+        {% if section.settings.phone != blank or section.settings.email != blank or section.settings.address != blank %}
+          <div class="kv-foot__col">
+            <h3 class="kv-foot__col-title">{{ section.settings.contact_title | default: 'Contact' | escape }}</h3>
+            <ul role="list">
+              {% if section.settings.phone != blank %}<li><a href="tel:{{ section.settings.phone | remove: ' ' }}" dir="ltr">{{ section.settings.phone | escape }}</a></li>{% endif %}
+              {% if section.settings.email != blank %}<li><a href="mailto:{{ section.settings.email }}">{{ section.settings.email | escape }}</a></li>{% endif %}
+              {% if section.settings.address != blank %}<li><span>{{ section.settings.address | escape }}</span></li>{% endif %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if section.settings.show_wordmark %}
+      <p class="kv-foot__wordmark" aria-hidden="true">{{ section.settings.brand_name | default: 'KLYVORN' | escape }}</p>
+    {% endif %}
+
+    <div class="kv-foot__bottom">
+      <p class="kv-foot__copy">{{ section.settings.copyright | escape }}</p>
+
+      {% if section.settings.payments != blank %}
+        {% assign pays = section.settings.payments | split: ',' %}
+        <ul class="kv-foot__pay" role="list" aria-label="{{ section.settings.payments_label | default: 'Payment methods' | escape }}">
+          {% for p in pays %}
+            {% assign pt = p | strip %}
+            {% if pt != blank %}<li>{{ pt | escape }}</li>{% endif %}
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if section.settings.lang_en_url != blank or section.settings.lang_ar_url != blank %}
+        <div class="kv-foot__lang">
+          <a href="{{ section.settings.lang_en_url | default: '#' }}" lang="en"{% unless section.settings.rtl %} aria-current="true"{% endunless %}>EN</a>
+          <a href="{{ section.settings.lang_ar_url | default: '#' }}" lang="ar"{% if section.settings.rtl %} aria-current="true"{% endif %}>عربي</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+<style>
+  #kv-foot-{{ section.id }} {
+    --kv-page: {{ section.settings.page_bg | default: '#F5F4F0' }};
+    --kv-bg: {{ section.settings.bg_color | default: '#111111' }};
+    --kv-soft: {{ section.settings.soft_color | default: '#292929' }};
+    --kv-text: {{ section.settings.text_color | default: '#FFFFFF' }};
+    --kv-muted: {{ section.settings.muted_color | default: '#BFC3C8' }};
+    --kv-accent: {{ section.settings.accent_color | default: '#6D28D9' }};
+    --kv-radius: {{ section.settings.radius | default: 48 }}px;
+    display: block;
+    background: var(--kv-page);
+    padding-top: {{ section.settings.padding_top | default: 40 }}px;
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    box-sizing: border-box;
+  }
+  #kv-foot-{{ section.id }} * { box-sizing: border-box; }
+  #kv-foot-{{ section.id }}[dir="rtl"] { font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif; }
+  #kv-foot-{{ section.id }} a { color: inherit; text-decoration: none; }
+  #kv-foot-{{ section.id }} ul { margin: 0; padding: 0; list-style: none; }
+  #kv-foot-{{ section.id }} svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  #kv-foot-{{ section.id }} svg .f { fill: currentColor; }
+  #kv-foot-{{ section.id }} a:focus-visible { outline: 2px solid var(--kv-muted); outline-offset: 3px; border-radius: 8px; }
+
+  #kv-foot-{{ section.id }} .kv-foot__panel {
+    overflow: hidden;
+    padding: 80px 72px 0;
+    border-radius: var(--kv-radius) var(--kv-radius) 0 0;
+    background: var(--kv-bg);
+    color: var(--kv-text);
+  }
+
+  /* CTA */
+  #kv-foot-{{ section.id }} .kv-foot__cta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px 48px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid rgba(191, 195, 200, .18);
+  }
+  #kv-foot-{{ section.id }} .kv-foot__cta-title {
+    margin: 0;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+    font-size: clamp(34px, 4.6vw, 84px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.045em;
+  }
+  #kv-foot-{{ section.id }} .kv-foot__cta-title span { display: block; color: var(--kv-muted); }
+  #kv-foot-{{ section.id }} .kv-foot__btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 8px 8px 28px;
+    border-radius: 999px;
+    background: var(--kv-accent);
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background .25s ease, color .25s ease;
+  }
+  #kv-foot-{{ section.id }}[dir="rtl"] .kv-foot__btn { padding: 8px 28px 8px 8px; }
+  #kv-foot-{{ section.id }} .kv-foot__btn-arrow {
+    width: 42px; height: 42px; display: grid; place-items: center;
+    border-radius: 50%; background: #FFFFFF; color: #111111;
+    transition: background .25s ease, color .25s ease, transform .25s ease;
+  }
+  #kv-foot-{{ section.id }}[dir="rtl"] .kv-foot__btn-arrow svg { transform: scaleX(-1); }
+  #kv-foot-{{ section.id }} .kv-foot__btn:hover { background: #FFFFFF; color: #111111; }
+  #kv-foot-{{ section.id }} .kv-foot__btn:hover .kv-foot__btn-arrow { background: var(--kv-accent); color: #FFFFFF; transform: rotate(-45deg); }
+
+  /* Brand + columns */
+  #kv-foot-{{ section.id }} .kv-foot__main {
+    display: grid;
+    grid-template-columns: minmax(240px, 4fr) minmax(0, 8fr);
+    gap: 48px 64px;
+    padding: 64px 0;
+  }
+  #kv-foot-{{ section.id }} .kv-foot__logo { display: inline-flex; align-items: center; gap: 12px; }
+  #kv-foot-{{ section.id }} .kv-foot__logo img { display: block; max-height: 44px; width: auto; }
+  #kv-foot-{{ section.id }} .kv-foot__mark {
+    position: relative;
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    background: var(--kv-text);
+  }
+  #kv-foot-{{ section.id }} .kv-foot__mark i {
+    position: absolute;
+    right: 7px; bottom: 7px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--kv-accent);
+  }
+  #kv-foot-{{ section.id }} .kv-foot__name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: .08em;
+  }
+  #kv-foot-{{ section.id }} .kv-foot__tagline {
+    margin: 20px 0 0;
+    max-width: 340px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--kv-muted);
+  }
+  #kv-foot-{{ section.id }} .kv-foot__social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  #kv-foot-{{ section.id }} .kv-foot__social a {
+    width: 46px; height: 46px;
+    display: grid; place-items: center;
+    border: 1px solid rgba(191, 195, 200, .3);
+    border-radius: 50%;
+    color: var(--kv-text);
+    transition: background .25s ease, border-color .25s ease;
+  }
+  #kv-foot-{{ section.id }} .kv-foot__social svg { width: 20px; height: 20px; }
+  #kv-foot-{{ section.id }} .kv-foot__social a:hover { background: var(--kv-accent); border-color: var(--kv-accent); }
+
+  #kv-foot-{{ section.id }} .kv-foot__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 40px 32px;
+  }
+  #kv-foot-{{ section.id }} .kv-foot__col-title {
+    margin: 0 0 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--kv-muted);
+  }
+  #kv-foot-{{ section.id }}[dir="rtl"] .kv-foot__col-title { letter-spacing: 0; }
+  #kv-foot-{{ section.id }} .kv-foot__col li + li { margin-top: 12px; }
+  #kv-foot-{{ section.id }} .kv-foot__col a,
+  #kv-foot-{{ section.id }} .kv-foot__col span {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--kv-text);
+    overflow-wrap: anywhere;
+  }
+  #kv-foot-{{ section.id }} .kv-foot__col span { color: var(--kv-muted); }
+  #kv-foot-{{ section.id }} .kv-foot__col a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease, color .25s ease; }
+  #kv-foot-{{ section.id }}[dir="rtl"] .kv-foot__col a { background-position: 100% 100%; }
+  #kv-foot-{{ section.id }} .kv-foot__col a:hover { color: var(--kv-muted); background-size: 100% 1px; }
+
+  /* Big wordmark */
+  #kv-foot-{{ section.id }} .kv-foot__wordmark {
+    margin: 0 0 -.18em;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17.5vw;
+    font-weight: 700;
+    line-height: .9;
+    letter-spacing: -.06em;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--kv-soft);
+    user-select: none;
+  }
+
+  /* Bottom bar */
+  #kv-foot-{{ section.id }} .kv-foot__bottom {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    padding: 26px 0 32px;
+    border-top: 1px solid rgba(191, 195, 200, .18);
+    background: var(--kv-bg);
+  }
+  #kv-foot-{{ section.id }} .kv-foot__copy { margin: 0; font-size: 14px; color: var(--kv-muted); }
+  #kv-foot-{{ section.id }} .kv-foot__pay { display: flex; flex-wrap: wrap; gap: 8px; }
+  #kv-foot-{{ section.id }} .kv-foot__pay li {
+    padding: 6px 12px;
+    border: 1px solid rgba(191, 195, 200, .3);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--kv-muted);
+  }
+  #kv-foot-{{ section.id }} .kv-foot__lang {
+    display: inline-flex;
+    padding: 4px;
+    border: 1px solid rgba(191, 195, 200, .3);
+    border-radius: 999px;
+  }
+  #kv-foot-{{ section.id }} .kv-foot__lang a {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--kv-muted);
+    transition: color .25s ease, background .25s ease;
+  }
+  #kv-foot-{{ section.id }} .kv-foot__lang a[lang="ar"] { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+  #kv-foot-{{ section.id }} .kv-foot__lang a:hover { color: var(--kv-text); }
+  #kv-foot-{{ section.id }} .kv-foot__lang a[aria-current="true"] { background: var(--kv-text); color: var(--kv-bg); }
+
+  @media (max-width: 1100px) {
+    #kv-foot-{{ section.id }} .kv-foot__panel { padding: 64px 40px 0; }
+    #kv-foot-{{ section.id }} .kv-foot__main { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 899px) {
+    #kv-foot-{{ section.id }} { padding-top: {{ section.settings.mobile_padding | default: 24 }}px; }
+    #kv-foot-{{ section.id }} .kv-foot__panel { padding: 48px 20px 0; border-radius: 32px 32px 0 0; }
+    #kv-foot-{{ section.id }} .kv-foot__cta { flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 44px; }
+    #kv-foot-{{ section.id }} .kv-foot__btn { font-size: 15px; padding-inline-start: 22px; }
+    #kv-foot-{{ section.id }} .kv-foot__btn-arrow { width: 36px; height: 36px; }
+    #kv-foot-{{ section.id }} .kv-foot__main { gap: 40px; padding: 44px 0; }
+    #kv-foot-{{ section.id }} .kv-foot__tagline { font-size: 15px; }
+    #kv-foot-{{ section.id }} .kv-foot__social a { width: 42px; height: 42px; }
+    #kv-foot-{{ section.id }} .kv-foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; }
+    #kv-foot-{{ section.id }} .kv-foot__col-title { margin-bottom: 14px; font-size: 12px; }
+    #kv-foot-{{ section.id }} .kv-foot__col a,
+    #kv-foot-{{ section.id }} .kv-foot__col span { font-size: 15px; }
+    #kv-foot-{{ section.id }} .kv-foot__col li + li { margin-top: 10px; }
+    #kv-foot-{{ section.id }} .kv-foot__wordmark { font-size: 19vw; }
+    #kv-foot-{{ section.id }} .kv-foot__bottom { flex-direction: column; align-items: flex-start; padding: 22px 0 28px; }
+    #kv-foot-{{ section.id }} .kv-foot__copy { font-size: 13px; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "KLYVORN Footer",
+  "tag": "section",
+  "class": "kv-foot-section",
+  "settings": [
+    { "type": "header", "content": "الجزء العلوي (دعوة للشراء)" },
+    { "type": "text", "id": "cta_heading", "label": "العنوان - السطر الأبيض (فاضي = يختفي الجزء ده)", "default": "Made to be worn." },
+    { "type": "text", "id": "cta_muted", "label": "العنوان - السطر الفضي", "default": "Printed to last." },
+    { "type": "text", "id": "cta_label", "label": "نص الزرار", "default": "Shop now" },
+    { "type": "url", "id": "cta_link", "label": "لينك الزرار" },
+    { "type": "header", "content": "البراند" },
+    { "type": "image_picker", "id": "logo", "label": "اللوجو (اختياري - من غيره بيظهر اللوجو المرسوم)" },
+    { "type": "text", "id": "brand_name", "label": "اسم البراند", "default": "KLYVORN" },
+    { "type": "textarea", "id": "tagline", "label": "جملة تعريفية", "default": "Print-on-demand fashion and lifestyle pieces, made one order at a time." },
+    { "type": "checkbox", "id": "show_wordmark", "label": "إظهار اسم البراند كبير تحت", "default": true },
+    { "type": "header", "content": "السوشيال ميديا (فاضي = الأيقونة تختفي)" },
+    { "type": "url", "id": "instagram", "label": "Instagram", "default": "https://instagram.com" },
+    { "type": "url", "id": "facebook", "label": "Facebook", "default": "https://facebook.com" },
+    { "type": "url", "id": "tiktok", "label": "TikTok", "default": "https://tiktok.com" },
+    { "type": "url", "id": "whatsapp", "label": "WhatsApp (مثلاً https://wa.me/20xxxxxxxxxx)", "default": "https://wa.me/" },
+    { "type": "header", "content": "التواصل (فاضي = يختفي)" },
+    { "type": "text", "id": "contact_title", "label": "عنوان العمود", "default": "Contact" },
+    { "type": "text", "id": "phone", "label": "رقم التليفون" },
+    { "type": "text", "id": "email", "label": "الإيميل" },
+    { "type": "text", "id": "address", "label": "العنوان" },
+    { "type": "header", "content": "الشريط السفلي" },
+    { "type": "text", "id": "copyright", "label": "نص الحقوق", "default": "© 2026 KLYVORN. All rights reserved." },
+    { "type": "text", "id": "payments", "label": "وسائل الدفع (افصل بينهم بفاصلة ,)", "default": "Cash on delivery, Visa, Mastercard" },
+    { "type": "text", "id": "payments_label", "label": "وصف وسائل الدفع (لقارئ الشاشة)", "default": "Payment methods" },
+    { "type": "url", "id": "lang_en_url", "label": "لينك النسخة الإنجليزي (فاضي الاتنين = زرار اللغة يختفي)" },
+    { "type": "url", "id": "lang_ar_url", "label": "لينك النسخة العربي" },
+    { "type": "header", "content": "الألوان" },
+    { "type": "color", "id": "page_bg", "label": "لون الخلفية حوالين الحواف الدائرية (Ivory)", "default": "#F5F4F0" },
+    { "type": "color", "id": "bg_color", "label": "خلفية الفوتر (Obsidian)", "default": "#111111" },
+    { "type": "color", "id": "soft_color", "label": "لون اسم البراند الكبير (Graphite)", "default": "#292929" },
+    { "type": "color", "id": "text_color", "label": "لون النصوص (أبيض)", "default": "#FFFFFF" },
+    { "type": "color", "id": "muted_color", "label": "لون النصوص الفرعية (Platinum)", "default": "#BFC3C8" },
+    { "type": "color", "id": "accent_color", "label": "لون الزرار والتمييز (Violet)", "default": "#6D28D9" },
+    { "type": "header", "content": "الشكل والمسافات" },
+    { "type": "range", "id": "radius", "label": "استدارة الحواف من فوق", "min": 0, "max": 64, "step": 4, "default": 48, "unit": "px" },
+    { "type": "range", "id": "padding_top", "label": "المسافة فوق الفوتر", "min": 0, "max": 120, "step": 4, "default": 40, "unit": "px" },
+    { "type": "range", "id": "mobile_padding", "label": "المسافة فوق الفوتر (موبايل)", "min": 0, "max": 80, "step": 4, "default": 24, "unit": "px" },
+    { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "links",
+      "name": "عمود لينكات",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "title", "label": "عنوان العمود", "default": "Shop" },
+        { "type": "text", "id": "label_1", "label": "لينك 1 - النص" },
+        { "type": "url", "id": "url_1", "label": "لينك 1 - الرابط" },
+        { "type": "text", "id": "label_2", "label": "لينك 2 - النص" },
+        { "type": "url", "id": "url_2", "label": "لينك 2 - الرابط" },
+        { "type": "text", "id": "label_3", "label": "لينك 3 - النص" },
+        { "type": "url", "id": "url_3", "label": "لينك 3 - الرابط" },
+        { "type": "text", "id": "label_4", "label": "لينك 4 - النص" },
+        { "type": "url", "id": "url_4", "label": "لينك 4 - الرابط" },
+        { "type": "text", "id": "label_5", "label": "لينك 5 - النص" },
+        { "type": "url", "id": "url_5", "label": "لينك 5 - الرابط" },
+        { "type": "text", "id": "label_6", "label": "لينك 6 - النص" },
+        { "type": "url", "id": "url_6", "label": "لينك 6 - الرابط" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KLYVORN Footer",
+      "blocks": [
+        { "type": "links", "settings": { "title": "Shop", "label_1": "All products", "url_1": "/collections/all", "label_2": "T-shirts", "label_3": "Hoodies", "label_4": "Accessories" } },
+        { "type": "links", "settings": { "title": "Help", "label_1": "Shipping", "label_2": "Returns & exchanges", "label_3": "Size guide", "label_4": "FAQ" } },
+        { "type": "links", "settings": { "title": "Company", "label_1": "About us", "label_2": "Privacy policy", "label_3": "Terms of service" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
