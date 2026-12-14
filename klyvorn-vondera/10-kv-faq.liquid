@@ -1,0 +1,270 @@
+<!-- ==========================================================================
+  KLYVORN · 10. FAQ (الأسئلة الشائعة)
+  - عمودين على الكمبيوتر: العنوان + زرار تواصل على جنب، والأسئلة على الجنب التاني.
+  - كل سؤال بيفتح ويقفل (details/summary) فبيشتغل حتى من غير JavaScript.
+=========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<section id="kv-faq-{{ section.id }}" class="kv-faq"{% if section.settings.rtl %} dir="rtl"{% endif %}
+         data-single="{% if section.settings.single_open %}1{% else %}0{% endif %}">
+  <div class="kv-faq__inner">
+    <div class="kv-faq__head">
+      <h2 class="kv-faq__title">
+        {{ section.settings.heading | escape }}
+        {% if section.settings.heading_accent != blank %}<span>{{ section.settings.heading_accent | escape }}</span>{% endif %}
+      </h2>
+      {% if section.settings.text != blank %}
+        <p class="kv-faq__text">{{ section.settings.text | escape }}</p>
+      {% endif %}
+      {% if section.settings.button_label != blank %}
+        <a class="kv-faq__btn" href="{{ section.settings.button_link | default: '/pages/contact' }}">
+          {{ section.settings.button_label | escape }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="kv-faq__list">
+      {% for block in section.blocks %}
+        <details class="kv-faq__item" {{ block.shopify_attributes }}{% if forloop.first and section.settings.first_open %} open{% endif %}>
+          <summary class="kv-faq__q">
+            <span>{{ block.settings.question | escape }}</span>
+            <span class="kv-faq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="kv-faq__a">
+            <p>{{ block.settings.answer | escape | newline_to_br }}</p>
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  #kv-faq-{{ section.id }} {
+    --kv-page: {{ section.settings.page_bg | default: '#F5F4F0' }};
+    --kv-card: {{ section.settings.card_bg | default: '#FFFFFF' }};
+    --kv-text: {{ section.settings.text_color | default: '#111111' }};
+    --kv-body: {{ section.settings.body_color | default: '#292929' }};
+    --kv-line: {{ section.settings.line_color | default: '#BFC3C8' }};
+    --kv-accent: {{ section.settings.accent_color | default: '#6D28D9' }};
+    background: var(--kv-page);
+    color: var(--kv-text);
+    padding: {{ section.settings.padding_top | default: 80 }}px 48px {{ section.settings.padding_bottom | default: 80 }}px;
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+    box-sizing: border-box;
+  }
+  #kv-faq-{{ section.id }} * { box-sizing: border-box; }
+  #kv-faq-{{ section.id }}[dir="rtl"] { font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif; }
+
+  #kv-faq-{{ section.id }} .kv-faq__inner {
+    max-width: 1824px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+    align-items: start;
+  }
+  #kv-faq-{{ section.id }} .kv-faq__head { position: sticky; top: 120px; }
+  #kv-faq-{{ section.id }} .kv-faq__title {
+    margin: 0;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+    font-size: clamp(36px, 5vw, 96px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.045em;
+  }
+  #kv-faq-{{ section.id }} .kv-faq__title span { display: block; color: var(--kv-accent); }
+  #kv-faq-{{ section.id }} .kv-faq__text {
+    margin: 24px 0 0;
+    max-width: 440px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--kv-body);
+  }
+  #kv-faq-{{ section.id }} .kv-faq__btn {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border: 1px solid var(--kv-line);
+    border-radius: 999px;
+    background: var(--kv-card);
+    color: var(--kv-text);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .25s ease, color .25s ease, border-color .25s ease;
+  }
+  #kv-faq-{{ section.id }}[dir="rtl"] .kv-faq__btn svg { transform: scaleX(-1); }
+  #kv-faq-{{ section.id }} .kv-faq__btn:hover { background: var(--kv-accent); border-color: var(--kv-accent); color: #FFFFFF; }
+  #kv-faq-{{ section.id }} .kv-faq__btn:focus-visible { outline: 3px solid var(--kv-accent); outline-offset: 3px; }
+
+  #kv-faq-{{ section.id }} .kv-faq__list { display: flex; flex-direction: column; gap: 12px; }
+  #kv-faq-{{ section.id }} .kv-faq__item {
+    border: 1px solid rgba(191, 195, 200, .6);
+    border-radius: 28px;
+    background: var(--kv-card);
+    transition: border-color .25s ease;
+  }
+  #kv-faq-{{ section.id }} .kv-faq__item[open] { border-color: var(--kv-accent); }
+  #kv-faq-{{ section.id }} .kv-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 26px 28px;
+    list-style: none;
+    cursor: pointer;
+    font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    border-radius: 28px;
+  }
+  #kv-faq-{{ section.id }}[dir="rtl"] .kv-faq__q { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+  #kv-faq-{{ section.id }} .kv-faq__q::-webkit-details-marker { display: none; }
+  #kv-faq-{{ section.id }} .kv-faq__q:focus-visible { outline: 3px solid var(--kv-accent); outline-offset: 2px; }
+  #kv-faq-{{ section.id }} .kv-faq__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--kv-line);
+    border-radius: 50%;
+    transition: background .25s ease, border-color .25s ease, transform .3s ease;
+  }
+  #kv-faq-{{ section.id }} .kv-faq__icon::before,
+  #kv-faq-{{ section.id }} .kv-faq__icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 14px;
+    height: 2px;
+    margin: -1px 0 0 -7px;
+    border-radius: 2px;
+    background: var(--kv-text);
+    transition: transform .3s ease, background .25s ease;
+  }
+  #kv-faq-{{ section.id }} .kv-faq__icon::after { transform: rotate(90deg); }
+  #kv-faq-{{ section.id }} .kv-faq__q:hover .kv-faq__icon { border-color: var(--kv-accent); }
+  #kv-faq-{{ section.id }} .kv-faq__item[open] .kv-faq__icon { background: var(--kv-accent); border-color: var(--kv-accent); transform: rotate(180deg); }
+  #kv-faq-{{ section.id }} .kv-faq__item[open] .kv-faq__icon::before,
+  #kv-faq-{{ section.id }} .kv-faq__item[open] .kv-faq__icon::after { background: #FFFFFF; }
+  #kv-faq-{{ section.id }} .kv-faq__item[open] .kv-faq__icon::after { transform: rotate(0deg); }
+
+  #kv-faq-{{ section.id }} .kv-faq__a { padding: 0 28px 26px; }
+  #kv-faq-{{ section.id }} .kv-faq__a p {
+    margin: 0;
+    max-width: 720px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--kv-body);
+  }
+  #kv-faq-{{ section.id }} .kv-faq__item[open] .kv-faq__a { animation: kv-faq-in-{{ section.id }} .3s ease; }
+  @keyframes kv-faq-in-{{ section.id }} { from { opacity: 0; transform: translateY(-6px); } }
+
+  @media (max-width: 1100px) {
+    #kv-faq-{{ section.id }} .kv-faq__inner { grid-template-columns: 1fr; gap: 40px; }
+    #kv-faq-{{ section.id }} .kv-faq__head { position: static; }
+  }
+  @media (max-width: 899px) {
+    #kv-faq-{{ section.id }} { padding: {{ section.settings.mobile_padding | default: 48 }}px 16px; }
+    #kv-faq-{{ section.id }} .kv-faq__inner { gap: 28px; }
+    #kv-faq-{{ section.id }} .kv-faq__text { margin-top: 16px; font-size: 15px; }
+    #kv-faq-{{ section.id }} .kv-faq__btn { margin-top: 20px; padding: 12px 20px; font-size: 14px; }
+    #kv-faq-{{ section.id }} .kv-faq__list { gap: 8px; }
+    #kv-faq-{{ section.id }} .kv-faq__item { border-radius: 22px; }
+    #kv-faq-{{ section.id }} .kv-faq__q { padding: 18px 18px; font-size: 16px; border-radius: 22px; gap: 14px; }
+    #kv-faq-{{ section.id }} .kv-faq__icon { width: 32px; height: 32px; }
+    #kv-faq-{{ section.id }} .kv-faq__icon::before,
+    #kv-faq-{{ section.id }} .kv-faq__icon::after { width: 12px; margin-left: -6px; }
+    #kv-faq-{{ section.id }} .kv-faq__a { padding: 0 18px 18px; }
+    #kv-faq-{{ section.id }} .kv-faq__a p { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #kv-faq-{{ section.id }} .kv-faq__item[open] .kv-faq__a { animation: none; }
+  }
+</style>
+
+<script>
+  (function () {
+    var ID = '{{ section.id }}';
+    if (window['__kv_bound_faq_' + ID]) return;
+    window['__kv_bound_faq_' + ID] = true;
+
+    function start() {
+      var root = document.getElementById('kv-faq-' + ID);
+      if (!root || root.getAttribute('data-single') !== '1') return;
+      var items = root.querySelectorAll('.kv-faq__item');
+      items.forEach(function (item) {
+        item.addEventListener('toggle', function () {
+          if (!item.open) return;
+          items.forEach(function (other) { if (other !== item) other.open = false; });
+        });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "KLYVORN FAQ",
+  "tag": "section",
+  "class": "kv-faq-section",
+  "settings": [
+    { "type": "header", "content": "المحتوى" },
+    { "type": "text", "id": "heading", "label": "العنوان - الجزء الغامق", "default": "Questions," },
+    { "type": "text", "id": "heading_accent", "label": "العنوان - الجزء البنفسجي", "default": "answered." },
+    { "type": "textarea", "id": "text", "label": "الوصف", "default": "Everything about printing, sizing, delivery and returns. Still unsure? Talk to us." },
+    { "type": "text", "id": "button_label", "label": "نص زرار التواصل", "default": "Contact us" },
+    { "type": "url", "id": "button_link", "label": "لينك زرار التواصل" },
+    { "type": "header", "content": "طريقة الفتح" },
+    { "type": "checkbox", "id": "first_open", "label": "أول سؤال يبقى مفتوح", "default": true },
+    { "type": "checkbox", "id": "single_open", "label": "سؤال واحد بس يتفتح في نفس الوقت", "default": true },
+    { "type": "header", "content": "الألوان" },
+    { "type": "color", "id": "page_bg", "label": "خلفية السكشن (Ivory)", "default": "#F5F4F0" },
+    { "type": "color", "id": "card_bg", "label": "خلفية الأسئلة (Pure White)", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "لون العنوان والأسئلة (Obsidian)", "default": "#111111" },
+    { "type": "color", "id": "body_color", "label": "لون الإجابات (Graphite)", "default": "#292929" },
+    { "type": "color", "id": "line_color", "label": "لون الحدود (Platinum)", "default": "#BFC3C8" },
+    { "type": "color", "id": "accent_color", "label": "لون التمييز (Violet)", "default": "#6D28D9" },
+    { "type": "header", "content": "المسافات" },
+    { "type": "range", "id": "padding_top", "label": "المسافة العلوية", "min": 0, "max": 160, "step": 5, "default": 80, "unit": "px" },
+    { "type": "range", "id": "padding_bottom", "label": "المسافة السفلية", "min": 0, "max": 160, "step": 5, "default": 80, "unit": "px" },
+    { "type": "range", "id": "mobile_padding", "label": "المسافة على الموبايل", "min": 0, "max": 100, "step": 4, "default": 48, "unit": "px" },
+    { "type": "checkbox", "id": "rtl", "label": "اتجاه عربي (RTL)", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "سؤال",
+      "limit": 20,
+      "settings": [
+        { "type": "text", "id": "question", "label": "السؤال", "default": "Your question here?" },
+        { "type": "textarea", "id": "answer", "label": "الإجابة", "default": "Your answer here." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KLYVORN FAQ",
+      "blocks": [
+        { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "Every piece is printed to order. Printing takes 1–2 business days, then delivery takes 2–5 business days depending on your city." } },
+        { "type": "question", "settings": { "question": "Can I pay cash on delivery?", "answer": "Yes. You can pay cash on delivery or online by card at checkout." } },
+        { "type": "question", "settings": { "question": "How do I pick my size?", "answer": "Each product page has a size guide with measurements in cm. If you are between two sizes, size up for a relaxed fit." } },
+        { "type": "question", "settings": { "question": "Will the print fade after washing?", "answer": "Wash inside out in cold water and skip the dryer, and the print stays sharp for a long time." } },
+        { "type": "question", "settings": { "question": "Can I return or exchange an item?", "answer": "If something arrives damaged or with a printing fault, contact us within 14 days and we will replace it. Write to us for size exchanges." } },
+        { "type": "question", "settings": { "question": "Do you print custom designs?", "answer": "Yes. Send us your design through the contact page and we will get back to you with options and pricing." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
