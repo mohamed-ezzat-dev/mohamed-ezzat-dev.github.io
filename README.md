@@ -41,7 +41,7 @@ Every project is an `<article class="project …" data-platform="…">` block in
 
 1. **Add a project:** copy an existing `<article>` block and change the name, meta line, description, links, image paths and `alt` text.
 2. **Platform jump:** all projects always show. Clicking a platform chip (or "See projects →" in the platform table) only scrolls to that platform's first project; nothing is filtered or hidden. Set `data-platform` to `shopify`, `vondera`, `easyorders` or `wordpress`. For a new platform (for example `salla`), add a matching button to `.filters`: `<button type="button" class="chip" data-jump="salla"><img class="pf-logo" src="assets/img/logos/salla.svg" width="18" height="18" alt="" aria-hidden="true">Salla</button>`.
-3. **Counts:** update the section title ("Sixteen live projects…"). The platform chips and platform table show no numbers.
+3. **Counts:** update the section title ("Seventeen live projects…"). The platform chips and platform table show no numbers.
 4. **Layout:** the class sets the card's size on the 12-column grid.
    - `p-feature`: full width, with a phone overlay. Add `p-reverse` to mirror it.
    - `p-wide`: 8 columns.
