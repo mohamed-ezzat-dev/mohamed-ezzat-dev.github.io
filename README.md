@@ -11,6 +11,11 @@ A static site in plain HTML, CSS and JavaScript. It has no build step and no dep
 ```
 index.html              The whole page (content, SEO metadata, structured data)
 404.html                Not-found page used by GitHub Pages
+platforms/
+  shopify.html          Shopify projects page
+  easy-orders.html      Easy Orders projects page
+  vondera.html          Vondera projects page
+  wordpress.html        WordPress projects page
 favicon.svg             Vector favicon
 robots.txt, sitemap.xml Search engine files
 .nojekyll               Tells GitHub Pages to serve files as-is

@@ -257,6 +257,7 @@ section { position: relative; }
 .pt-headrow > span:last-child { font-size: 0.75rem; }
 .pt-link { cursor: pointer; min-height: 38px; padding: 0 14px; border-radius: 999px; font-size: 0.88rem; transition: background-color 0.2s, transform 0.2s var(--ease); }
 .pt-link:hover { background: var(--glass-hover); transform: translateY(-1px); }
+a.pt-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; } /* link version looks the same as the button */
 
 /* ---------- Process ---------- */
 .process { background: var(--ink); color: var(--on-ink); padding: clamp(80px, 10vw, 140px) 0; }
